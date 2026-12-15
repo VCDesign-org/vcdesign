@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VCDesign — Carrying value through judgment and responsibility</title>
-<meta name="description" content="VCDesign implements Value Continuity on the side of judgment and responsibility: who decides, on what basis, with which of the six decisions, and who keeps holding what remains.">
+<title>VCDesign — Design principles for systems where AI and people act</title>
+<meta name="description" content="VCDesign is five design principles for systems where AI and people act, for protecting value over time.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VCDesign">
+<meta property="og:title" content="VCDesign — Design principles for systems where AI and people act">
+<meta property="og:description" content="VCDesign is five design principles for systems where AI and people act, for protecting value over time.">
+<meta property="og:url" content="https://vcdesign.org/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:image" content="https://vcdesign.org/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The five principles of VCDesign: as a rule, stop; once it is in a disclosed responsibility pool, you may proceed; feed the pool back into the purpose, on a cycle you set; a purpose your own loop cannot close goes to another loop, once that loop accepts it; what cannot be handed over stays in your own pool">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://vcdesign.org/en/">
 <link rel="alternate" hreflang="ja" href="https://vcdesign.org/">
 <link rel="alternate" hreflang="en" href="https://vcdesign.org/en/">
@@ -17,115 +29,87 @@
     <a class="brand" href="./">VCDesign</a>
     <a class="lang" href="../" hreflang="ja" lang="ja">日本語</a>
   </div>
-  <nav class="site-nav" aria-label="Site">
-    <ul>
-      <li><a href="./" aria-current="page">Home</a></li>
-      <li><a href="./value-continuity/">Value Continuity</a></li>
-      <li><a href="./core/">Core</a></li>
-      <li><a href="./decision/">Decisions</a></li>
-      <li><a href="./examples/">Examples</a></li>
-      <li><a href="./ai/">AI extension</a></li>
-      <li><a href="./migration/">From v1</a></li>
-      <li><a href="./projects/">Related projects</a></li>
-    </ul>
-  </nav>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="top-title">
-  <p class="eyebrow">Value Continuity Design · v2</p>
   <h1 id="top-title">VCDesign</h1>
-  <p class="lead">VCDesign implements <a href="./value-continuity/">Value Continuity</a> on the side of <strong>judgment and responsibility</strong>.</p>
-
-  <blockquote class="canon">
-    <p>Value Continuity is defined as</p>
-    <p class="big">keeping the ability to create the next value, even as work, people, technology and products change or fail.</p>
-    <p>Its central principle, the Value Asymmetry Principle, is:</p>
-    <p class="big">make upside propagable; do not let downside propagate.</p>
-    <cite>Source: the English summary of <a href="https://github.com/value-continuity/value-continuity/blob/main/README.md">value-continuity/value-continuity</a> (the canonical definitions)</cite>
-  </blockquote>
-
-  <p>"Propagable" does not mean "spread automatically". A good result is given a path to spread; whether it actually spreads is decided by a decision (Expand).</p>
+  <p class="lead"><strong>Five design principles for systems where AI and people act</strong></p>
+  <p>VCDesign (Value Continuity Design) is a set of principles for designing business systems, equipment and organizations.<br>
+  It is not about how to build them. It is about how to protect their value over time, once they are built.</p>
+  <p>What to stop, what to let proceed, and where to place the responsibility. It exists so that the judgments that stay with people, even when design is left to AI, are made before anything runs.</p>
 </section>
 
-<h2 id="what">What VCDesign specifies</h2>
-<p class="lead"><strong>Who decides, on what basis, with which of the six decisions, and who keeps holding what remains.</strong></p>
-<p>The definitions and principles of Value Continuity live in the canonical repository and are not redefined by VCDesign. VCDesign implements them as records of judgment and responsibility that can be checked.</p>
-<p>Implementation must not begin unless the locus of judgment and the attribution of responsibility are explainable (Implementation Boundary Predefinition).</p>
-
-<h2 id="six">The core in six parts</h2>
-<div class="table-wrap">
-<table>
-  <thead><tr><th scope="col">Part</th><th scope="col">What VCDesign specifies</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><a href="./core/#delta">Δ</a></th><td>The gap from the declared expectation (premises and value), with polarity: Negative Δ is not propagated; Positive Δ is made propagable</td></tr>
-    <tr><th scope="row"><a href="./core/#responsibility">Responsibility</a></th><td>Owner, human final decider, custody across handovers (gate starts responsibility; tenure sustains it)</td></tr>
-    <tr><th scope="row"><a href="./core/#boundary">Boundary</a></th><td>Losses are stopped (containment), basis passes (basis_flow), conclusions are revalidated</td></tr>
-    <tr><th scope="row"><a href="./decision/">Decision</a></th><td>Only the six words — Proceed, Expand, Limit, Reframe, Defer, Retire — through one judgment gate</td></tr>
-    <tr><th scope="row"><a href="./core/#declaration">Declaration</a></th><td>Per case: what remains (with a holder), spread signals, max loss, reversibility, dependencies</td></tr>
-    <tr><th scope="row"><a href="./core/#metrics">Metrics</a></th><td>Seventeen core metrics ordered by the five principles: keep, find, close, try, pass on</td></tr>
-  </tbody>
-</table>
-</div>
-<p>AI governance (AI never holds final responsibility, LLM placement, temporal separation, agent execution gates) is a VCDesign-specific <a href="./ai/">extension</a> kept outside the core.</p>
-
-<h2 id="order">Check in the order of the five principles</h2>
-<p>The order of Value Continuity's five principles matters. VCDesign's judgment gate and its metrics follow the same order.</p>
-<ol class="steps">
-  <li><strong>Keep</strong><span>Decide first what remains when work, owners or technology change</span></li>
-  <li><strong>Find</strong><span>Look for signs of wide spread through reuse, not the average improvement</span></li>
-  <li><strong>Close</strong><span>Do not predict bad spread; stop it at boundaries</span></li>
-  <li><strong>Try</strong><span>Change within the range you can revert</span></li>
-  <li><strong>Pass on</strong><span>Hand the basis, not the conclusion, to the next decision</span></li>
+<h2 id="principles">Five principles</h2>
+<ol>
+  <li>As a rule, stop.</li>
+  <li>Once it is in a disclosed responsibility pool, you may proceed.</li>
+  <li>Feed the pool back into the purpose, on a cycle you set.</li>
+  <li>A purpose your own loop cannot close goes to another loop, once that loop accepts it.</li>
+  <li>What cannot be handed over stays in your own pool.</li>
 </ol>
-<p class="source">Unofficial translation of the canonical README §3 (written in Japanese).</p>
-<p>After the review, a human closes the decision with one of the six words. See <a href="./decision/">Decisions</a>.</p>
+<p>A <strong>loop</strong> is a mechanism that sets a purpose, acts, sees the gap, and corrects itself. Work, systems and AI agents are each loops.</p>
+<p>A <strong>responsibility pool</strong> is where you put what you have decided to take on: “There may still be gaps. We take it on anyway.”</p>
+<p>Disclosed does not mean shown to everyone. It means not hiding its existence from those it affects. Hiding it is no different from looking the other way. And do not blame those who put things in. Blame them, and everyone will start hiding.</p>
+<p>Set the cycle shorter than the time it takes for things to become irreversible. Decide at the same time what calls for a review before the cycle comes round.</p>
+<p>Approval is a point; holding is a line. When the one who took it on leaves, the whole pool passes to the next person.</p>
 
-<h2 id="start">Where to start</h2>
-<ul class="cards">
-  <li class="card">
-    <h3><a href="./examples/">In manufacturing and OT/IT</a></h3>
-    <p>Equipment data collection, handovers, a factory AI agent. See how declarations and decisions are recorded at fictional sites.</p>
-  </li>
-  <li class="card">
-    <h3><a href="./ai/">Bringing AI agents into operations</a></h3>
-    <p>Capability is not authority. Four loops, where LLMs belong, gates before execution, designing the halt.</p>
-  </li>
-  <li class="card">
-    <h3><a href="./value-continuity/">Start from the principle</a></h3>
-    <p>The definition, the asymmetry principle, the five principles and the six decisions of Value Continuity.</p>
-  </li>
-  <li class="card">
-    <h3><a href="./core/">Learn the mechanisms</a></h3>
-    <p>The six core parts on one page, and which VCDesign mechanism implements each principle.</p>
-  </li>
-  <li class="card">
-    <h3><a href="./migration/">Coming from v1</a></h3>
-    <p>v2 is not compatible with v1. The mapping of vocabulary and records, and where the old pages went.</p>
-  </li>
-  <li class="card">
-    <h3><a href="./projects/">Related projects</a></h3>
-    <p>VC-AD, TDDD, VMS, Value Review, Re-derivation Layer, Continuity Claim Protocol, idk-lamp.org.</p>
-  </li>
-</ul>
+<h2 id="why">Why it is needed</h2>
 
-<h2 id="specs">Refer to Specs</h2>
-<p>This site explains; the norms live in the specifications at <a href="https://github.com/VCDesign-org/vcdesign">github.com/VCDesign-org/vcdesign</a>. When handing VCDesign to generative AI for design assistance, judgment support or code generation, the YAML in the repository is the shortest path.</p>
-<p>The authority of VCDesign v2 is these three files (Core, Metrics, Policies):</p>
+<h3>Because things break even when the purpose is right.</h3>
+<p>No one hesitates over the purpose “keep intruders out”. It is breached all the same. One account someone forgot to delete, one device whose update was put off. Defenders must get everything right; attackers need to find only one thing.</p>
+
+<h3>Because gaps are invisible.</h3>
+<p>Mistakes show up in results. What was never done shows nothing. Until the day of the breach, the screen stays normal.</p>
+
+<h3>Because good intentions cross boundaries.</h3>
+<p>You ask for a screen to be fixed, and the data validation quietly changes too. There is no malice. It happens with people, and with AI. What you can do and what you may do are different things.</p>
+
+<h3>Because optimization does not stop.</h3>
+<p>AI keeps optimizing toward the purpose it is given. Whatever the purpose does not mention looks like waste, so it gets cut. The numbers improve, and no one stops it. What the cut parts were holding up becomes clear only when things collapse.</p>
+
+<h3>Because responsibility is not automated.</h3>
+<p>Stop everything, and nothing changes. Proceed for now, and the front line takes the blame. So design first the conditions under which it is fine to proceed.</p>
+
+<h2 id="where">Where to use it</h2>
+
+<h3>Not for everything.</h3>
+<p>What can be undone and noticed quickly can be fixed on the run. In the age of AI, that is faster. But if you keep fixing the same place, what needs fixing is not that place but the purpose.</p>
+<p>VCDesign is needed in <strong>places speed cannot get you through</strong>:<br>
+things that can no longer be undone by the time you notice, and things whose breakage cannot be seen.</p>
+
+<h3>When AI does the design, too.</h3>
+<p>A design that AI produces is still a proposal. It becomes a purpose only when a person accepts it.<br>
+So the five principles turn from instructions for building into questions for accepting.</p>
 <ul>
-  <li><a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/core.yaml"><code>specs/core/core.yaml</code></a> — rules for Δ, decisions, declarations, responsibility and boundaries</li>
-  <li><a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/policies.yaml"><code>specs/core/policies.yaml</code></a> — the judgment gate; rules for responsibility, explanation and halting; the AI extension</li>
-  <li><a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/metrics.yaml"><code>specs/core/metrics.yaml</code></a> — core metrics ordered by the five principles</li>
+  <li>When does it stop?</li>
+  <li>What did it go ahead with, without being sure?</li>
+  <li>When will that be reviewed?</li>
+  <li>Whom was it entrusted to, and have they agreed?</li>
+  <li>In the end, what is left with us?</li>
 </ul>
-<p>Conformance starts from <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/axioms.yaml"><code>specs/core/axioms.yaml</code></a> (A1–A5). The overview is the <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/map.md">Specification Map</a>; the mapping to the canonical principle is in <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/implementation.md">implementation.md</a>. Much of the specification is written in Japanese.</p>
+<p>Building can be delegated. Accepting cannot.</p>
+
+<h2 id="history">Origins</h2>
+<p>When the first response to a major accident came too late, were the people at fault? Or was it a design that allowed only that first response?</p>
+<p>This question is at the root of VCDesign.</p>
+<p>For about twenty years I mapped the flow of work through the 4Ms (man, machine, material, method), built systems and connected them. In December 2025, on the premise that everything is always being optimized, I set that way of thinking down as a specification. A year later, the premise became reality. So I let the specification go and returned to these five.</p>
+<p>The power to push forward will keep growing.<br>
+The side that takes responsibility will not grow unless it is designed.</p>
+
+<h2 id="reference">Reference: the specification (earlier version)</h2>
+<p>Before it returned to these five, VCDesign was written as a specification (v2). Its explanation and YAML are kept for reference.</p>
+<ul>
+  <li><a href="./core/">The specification explained (v2)</a> — core, decisions, examples, AI extension</li>
+  <li><a href="https://github.com/VCDesign-org/vcdesign">Specification (GitHub)</a> — the YAML in <code>specs/</code>, mostly in Japanese</li>
+  <li><a href="./projects/">Related projects</a></li>
+  <li><a href="./legacy/">Archive (v1 and earlier)</a></li>
+</ul>
 </main>
 <footer class="site-footer">
   <div class="inner">
     <ul>
-      <li><a href="https://github.com/VCDesign-org/vcdesign">Specifications (GitHub)</a></li>
-      <li><a href="https://github.com/value-continuity/value-continuity">Value Continuity, canonical (GitHub)</a></li>
-      <li><a href="./legacy/">Archive</a></li>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
     </ul>
-    <p>This site explains; it does not define. The norms live in <code>specs/</code> on GitHub, and the specs prevail where they differ.</p>
     <p>© 2026 VCDesign</p>
   </div>
 </footer>

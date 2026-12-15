@@ -125,20 +125,26 @@ check_contains specs/map.md "core/metrics.yaml" \
 
 # Site layout: Japanese at the root (site/index.html), English under site/en/.
 # site/ja/ holds redirect pages for the previous layout only.
-# Each top page points to the canonical repository and names the three
-# authority files in a "Specs" section.
+# The top pages carry the text (the five principles) and a reference section
+# that points to the v2 specification and the canonical repository.
+check_contains site/index.html 'id="principles"' \
+  "Five principles section not found in site/index.html"
+check_contains site/en/index.html 'id="principles"' \
+  "Five principles section not found in site/en/index.html"
 for top in site/index.html site/en/index.html; do
+  check_contains "$top" 'id="reference"' \
+    "Reference section not found in $top"
   check_contains "$top" "github.com/VCDesign-org/vcdesign" \
     "Canonical spec repository not referenced in $top"
-  for authority in core/core.yaml core/policies.yaml core/metrics.yaml; do
-    check_contains "$top" "$authority" \
-      "$authority not referenced in $top"
-  done
 done
-check_contains site/index.html "Specs を参照する" \
-  "Specs reference section not found in site/index.html"
-check_contains site/en/index.html "Refer to Specs" \
-  "Specs reference section not found in site/en/index.html"
+
+# v2 explanation pages are kept as reference and say so at the top.
+for page in value-continuity core decision examples ai migration; do
+  check_contains "site/$page/index.html" "参考資料（仕様 v2）" \
+    "Reference notice not found in site/$page/index.html"
+  check_contains "site/en/$page/index.html" "Reference \\(specification v2\\)" \
+    "Reference notice not found in site/en/$page/index.html"
+done
 
 # Archive pages: every index.html under legacy/ (except the hub, the YAML index
 # and the validation report page) carries the historical notice.
@@ -149,8 +155,8 @@ check_legacy_notice site/legacy "歴史的ドキュメントのお知らせ" "ja
 
 check_legacy_structure \
   site/legacy \
-  "歴史的ドキュメントのお知らせ" \
-  "(本概念は現在、Core \\+ Policies \\+ Metrics モデルに統合されています|本ページの内容は VCDesign v2)" \
+  "歴史的ドキュメントのお知らせ.*このページは過去の資料です。現在のVCDesignは、.*トップページの5つの原則" \
+  "(本概念は、のちに仕様 v2（Core \\+ Policies \\+ Metrics）に統合されました|本ページの内容は VCDesign v2)" \
   "このドキュメントは現在のモデルに至る概念的系譜を表しています" \
   "site/legacy/index.html" \
   "site/legacy/yaml/index.html" \
@@ -163,8 +169,8 @@ check_legacy_notice site/en/legacy "Historical Document Notice" "en" \
 
 check_legacy_structure \
   site/en/legacy \
-  "Historical Document Notice" \
-  "(This concept has been superseded by the Core \\+ Policies \\+ Metrics model|This page has been superseded by VCDesign v2)" \
+  "Historical Document Notice.*This page is archival material\\. VCDesign today is .*the five principles on the home page" \
+  "(This concept was later folded into specification v2 \\(Core \\+ Policies \\+ Metrics\\)|This page has been superseded by VCDesign v2)" \
   "This document represents the conceptual lineage that led to the current model" \
   "site/en/legacy/index.html" \
   "site/en/legacy/yaml/index.html" \
