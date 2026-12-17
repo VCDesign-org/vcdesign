@@ -144,8 +144,22 @@ for top in site/index.html site/en/index.html; do
     "Canonical spec repository not referenced in $top"
 done
 
+# The Value Continuity page introduces the living philosophy (not v2), and
+# carries the canonical repository's current license.
+check_contains site/value-continuity/index.html "このページは、VCDesignのもとになる思想、Value Continuityの紹介です。" \
+  "Philosophy notice not found in site/value-continuity/index.html"
+check_contains site/en/value-continuity/index.html "This page introduces Value Continuity, the thinking behind VCDesign\\." \
+  "Philosophy notice not found in site/en/value-continuity/index.html"
+for vc in site/value-continuity/index.html site/en/value-continuity/index.html; do
+  check_contains "$vc" "CC BY 4\\.0" "CC BY 4.0 not found in $vc"
+  if grep -Eq "MIT License|仕様（v2）の解説|explains specification v2" "$vc"; then
+    echo "Outdated license or v2 notice in $vc"
+    exit 1
+  fi
+done
+
 # v2 explanation pages are kept as reference and say so at the top.
-for page in value-continuity core decision examples ai migration; do
+for page in core decision examples ai migration; do
   check_contains "site/$page/index.html" "このページは仕様（v2）の解説です。現在のVCDesignは、" \
     "Reference notice not found in site/$page/index.html"
   check_contains "site/en/$page/index.html" "This page explains specification v2\\. VCDesign today is " \
