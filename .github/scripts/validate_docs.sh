@@ -160,41 +160,41 @@ done
 
 # v2 explanation pages are kept as reference and say so at the top.
 for page in core decision examples ai migration; do
-  check_contains "site/$page/index.html" "このページは仕様（v2）の解説です。現在のVCDesignは、" \
-    "Reference notice not found in site/$page/index.html"
-  check_contains "site/en/$page/index.html" "This page explains specification v2\\. VCDesign today is " \
-    "Reference notice not found in site/en/$page/index.html"
+  check_contains "site/v2/$page/index.html" "このページは仕様（v2）の解説です。現在のVCDesignは、" \
+    "Reference notice not found in site/v2/$page/index.html"
+  check_contains "site/en/v2/$page/index.html" "This page explains specification v2\\. VCDesign today is " \
+    "Reference notice not found in site/en/v2/$page/index.html"
 done
 
-# Archive pages: every index.html under legacy/ (except the hub, the YAML index
+# Archive pages: every index.html under v1/ (except the hub, the YAML index
 # and the validation report page) carries the historical notice.
-check_legacy_notice site/legacy "歴史的ドキュメントのお知らせ" "ja" \
-  "site/legacy/index.html" \
-  "site/legacy/yaml/index.html" \
-  "site/legacy/validation/index.html"
+check_legacy_notice site/v1 "歴史的ドキュメントのお知らせ" "ja" \
+  "site/v1/index.html" \
+  "site/v1/yaml/index.html" \
+  "site/v1/validation/index.html"
 
 check_legacy_structure \
-  site/legacy \
+  site/v1 \
   "歴史的ドキュメントのお知らせ.*このページは過去の資料です。現在のVCDesignは、.*トップページの5つの原則" \
   "(本概念は、のちに仕様 v2（Core \\+ Policies \\+ Metrics）に統合されました|本ページの内容は VCDesign v2)" \
   "このドキュメントは現在のモデルに至る概念的系譜を表しています" \
-  "site/legacy/index.html" \
-  "site/legacy/yaml/index.html" \
-  "site/legacy/validation/index.html"
+  "site/v1/index.html" \
+  "site/v1/yaml/index.html" \
+  "site/v1/validation/index.html"
 
-check_legacy_notice site/en/legacy "Historical Document Notice" "en" \
-  "site/en/legacy/index.html" \
-  "site/en/legacy/yaml/index.html" \
-  "site/en/legacy/validation/index.html"
+check_legacy_notice site/en/v1 "Historical Document Notice" "en" \
+  "site/en/v1/index.html" \
+  "site/en/v1/yaml/index.html" \
+  "site/en/v1/validation/index.html"
 
 check_legacy_structure \
-  site/en/legacy \
+  site/en/v1 \
   "Historical Document Notice.*This page is archival material\\. VCDesign today is .*the five principles on the home page" \
   "(This concept was later folded into specification v2 \\(Core \\+ Policies \\+ Metrics\\)|This page has been superseded by VCDesign v2)" \
   "This document represents the conceptual lineage that led to the current model" \
-  "site/en/legacy/index.html" \
-  "site/en/legacy/yaml/index.html" \
-  "site/en/legacy/validation/index.html"
+  "site/en/v1/index.html" \
+  "site/en/v1/yaml/index.html" \
+  "site/en/v1/validation/index.html"
 
 # Internal links, ja/en parity, and v1 vocabulary outside the archive.
 python3 .github/scripts/check_site.py

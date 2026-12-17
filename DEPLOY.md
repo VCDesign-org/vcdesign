@@ -36,7 +36,8 @@ rsync -avz --delete \
    python3 -m http.server -d site 8000
    # http://localhost:8000/     日本語トップ
    # http://localhost:8000/en/  英語トップ
-   # http://localhost:8000/ja/  旧 URL → / へ転送されること
+   # http://localhost:8000/v2/  仕様 v2（参考）
+   # http://localhost:8000/v1/  過去の資料（v1 以前）
    ```
 
 ## 2. マージ後のアップロード
@@ -72,25 +73,16 @@ rsync -avz --delete \
      ./site/ r3762884@www336.onamae.ne.jp:~/public_html/vcdesign.org/ | grep '^deleting'
    ```
 
-   v2 への切り替えで消えるのは次の16ファイルだけのはず。これ以外の `deleting` が出たら、サーバーにだけ置いたファイルなので、止めて確認する。
+   バージョン別フォルダへの切り替え（2026-12）で消えるのは、次のフォルダの中身だけのはず。転送ページは置かない方針なので、旧 URL は 404 になる。これ以外の `deleting` が出たら、サーバーにだけ置いたファイルなので、止めて確認する。
 
    ```text
-   deleting images/VCDesign.jpg                       （どのページからも未使用）
-   deleting images/flowchart.jpg                      （同上）
-   deleting images/overview-diagram.jpg               （同上）
-   deleting ja/core_change_proposal.txt               （作業メモ）
-   deleting ja/css/diagnostics.css                    （未使用）
-   deleting ja/css/main.css                           （日本語ページはルートの css/ を使う）
-   deleting ja/css/page-shell.css
-   deleting ja/css/reading.css
-   deleting ja/images/VCDesign.jpg                    （未使用）
-   deleting ja/images/flowchart.jpg
-   deleting ja/images/overview-diagram.jpg
-   deleting ja/legacy/validation/20260125-report1.pdf （/legacy/validation/ の同じ PDF に一本化）
-   deleting ja/legacy/validation/20260125-report2.pdf
-   deleting ja/research/deepresearch-2026-01.pdf      （/research/ の同じ PDF に一本化）
-   deleting ja/research/deepresearch-2026-03.pdf
-   deleting ja/vc-ad/2026-01deepreserch.pdf           （/vc-ad/ の同じ PDF に一本化）
+   core/ decision/ examples/ ai/ migration/          （→ v2/ へ移動）
+   en/core/ en/decision/ en/examples/ en/ai/ en/migration/
+   legacy/ en/legacy/                                 （→ v1/、en/v1/ へ移動。PDF 2つを含む）
+   ja/                                                （旧 URL の転送ページ）
+   constitution/ reality-fit/ vc-ad/                  （転送ページ。vc-ad/ の PDF は v1/vc-ad/ へ移動）
+   research/                                          （→ v1/research/ へ移動）
+   en/constitution/ en/reality-fit/ en/vc-ad/
    ```
 
 5. 本番のアップロードを実行する（上のスクリプト）。
@@ -98,17 +90,15 @@ rsync -avz --delete \
 ## 3. アップロード後の確認
 
 ```bash
-for u in / /en/ /value-continuity/ /core/ /decision/ /examples/ /ai/ /migration/ /projects/ /vc-ad/ /legacy/ \
-         /en/core/ /en/decision/ /en/legacy/ /tddd/ /value-review/ /vms/ /vms/marketing/ /re-derivation-layer/ \
-         /legacy/v1/ /legacy/boa/ /research/deepresearch-2026-01.pdf /sitemap.xml \
-         /ja/ /ja/vms/ /ja/legacy/boa/ /reality-fit/ /constitution/ /vc-ad/why.html; do
+for u in / /en/ /value-continuity/ /tddd/ /projects/ /value-review/ /vms/ /vms/marketing/ /re-derivation-layer/ \
+         /v2/ /v2/core/ /v2/decision/ /v2/examples/ /v2/ai/ /v2/migration/ /en/v2/ /en/v2/core/ \
+         /v1/ /v1/v1/ /v1/boa/ /en/v1/ /v1/research/deepresearch-2026-01.pdf /assets/og-ja.png /sitemap.xml; do
   printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://vcdesign.org$u")" "$u"
 done
-# すべて 200 であること。/ja/… /reality-fit/ /constitution/ /vc-ad/why.html は転送用ページ（200）で、
-# ブラウザで開くと新しい場所へ移る。
+# すべて 200 であること。
 ```
 
-ブラウザでも、日本語トップ、英語トップ、スマートフォン表示、`/ja/` からの転送を一度ずつ確かめる。
+ブラウザでも、日本語トップ、英語トップ、スマートフォン表示を一度ずつ確かめる。
 
 ## 4. 戻し方
 
@@ -129,33 +119,18 @@ done
   git switch main
   ```
 
-## 5. 任意：消えた PDF の旧 URL を転送する
+## 構成
 
-`/ja/research/*.pdf` などの旧 URL は、HTML の転送ページを置けないため、アップロード後は 404 になる。
-転送したい場合は、サーバーが `.htaccess` を読むことを確かめたうえで、次の内容を `site/.htaccess` として追加する
-（`--delete` で消えないよう、サーバーに直接置かず `site/` に入れる）。
-
-```apache
-Redirect 301 /ja/research/deepresearch-2026-01.pdf /research/deepresearch-2026-01.pdf
-Redirect 301 /ja/research/deepresearch-2026-03.pdf /research/deepresearch-2026-03.pdf
-Redirect 301 /ja/legacy/validation/20260125-report1.pdf /legacy/validation/20260125-report1.pdf
-Redirect 301 /ja/legacy/validation/20260125-report2.pdf /legacy/validation/20260125-report2.pdf
-Redirect 301 /ja/vc-ad/2026-01deepreserch.pdf /vc-ad/2026-01deepreserch.pdf
-```
-
-追加後に `curl -sI https://vcdesign.org/ja/research/deepresearch-2026-01.pdf` が `301` を返すことを確認する。
-`500` になった場合は `site/.htaccess` を消して、もう一度アップロードする。
-
-## 構成（v2 以降）
+転送ページは置かない。すべてのページは、トップ（日英）からリンクをたどって行けるようにする（CI が検査する）。
 
 | 場所 | 内容 |
 | --- | --- |
-| `site/` | 日本語（ルート） |
+| `site/` | 日本語（ルート）。今の版のページ |
 | `site/en/` | 英語。日本語と同じ構成 |
-| `site/ja/` | 旧 URL の転送ページだけ |
-| `site/legacy/`、`site/en/legacy/` | 過去の資料（歴史的ドキュメントの注意書きが必須。CI で検査） |
-| `site/assets/site.css` | v2 のページの共通スタイル |
-| `site/css/`、`site/en/css/` | 関連プロジェクトと過去の資料のページが使う、以前からのスタイル |
+| `site/v2/`、`site/en/v2/` | 仕様 v2 の解説（参考資料） |
+| `site/v1/`、`site/en/v1/` | 過去の資料（v1 以前。歴史的ドキュメントの注意書きが必須。CI で検査） |
+| `site/assets/site.css` | 共通スタイル |
+| `site/css/`、`site/en/css/` | 過去の資料（v1）のページが使う、以前からのスタイル |
 
 新しいページを足すときは、日本語と英語の両方に同じパスで置く（CI が対応を検査する）。
-v1 の語彙は、`legacy/`、`migration/`、`value-review/`、`vms/` の外では使わない（CI が検査する）。
+v1 の語彙は、`v1/`、`v2/migration/`、`value-review/`、`vms/` の外では使わない（CI が検査する）。
