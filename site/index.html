@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VCDesign — 判断と責任で価値をつなぐ</title>
-<meta name="description" content="VCDesign は、Value Continuity を判断と責任の面から実装する方法論です。誰が、何を根拠に、6つの判断のどれで閉じ、残ったものを誰が持ち続けるかを定めます。">
+<title>VCDesign — AIと人が動く仕組みのための設計原則</title>
+<meta name="description" content="VCDesign は、AIと人が動く仕組みのための、価値を時間の中で守る5つの設計原則です。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VCDesign">
+<meta property="og:title" content="VCDesign — AIと人が動く仕組みのための設計原則">
+<meta property="og:description" content="VCDesign は、AIと人が動く仕組みのための、価値を時間の中で守る5つの設計原則です。">
+<meta property="og:url" content="https://vcdesign.org/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://vcdesign.org/assets/og-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VCDesign の5つの設計原則：原則は止める、公開した責任プールに入れたら進んでいい、プールは決めた周期で目的に戻す、自分で閉じない目的は受諾を得て他のループへ渡す、渡せないものは自分のプールに残す">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://vcdesign.org/">
 <link rel="alternate" hreflang="ja" href="https://vcdesign.org/">
 <link rel="alternate" hreflang="en" href="https://vcdesign.org/en/">
@@ -17,115 +29,89 @@
     <a class="brand" href="./">VCDesign</a>
     <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   </div>
-  <nav class="site-nav" aria-label="サイト内">
-    <ul>
-      <li><a href="./" aria-current="page">トップ</a></li>
-      <li><a href="./value-continuity/">Value Continuity</a></li>
-      <li><a href="./core/">芯</a></li>
-      <li><a href="./decision/">判断</a></li>
-      <li><a href="./examples/">事例</a></li>
-      <li><a href="./ai/">AI 拡張</a></li>
-      <li><a href="./migration/">v1 からの移行</a></li>
-      <li><a href="./projects/">関連プロジェクト</a></li>
-    </ul>
-  </nav>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="top-title">
-  <p class="eyebrow">Value Continuity Design · v2</p>
   <h1 id="top-title">VCDesign</h1>
-  <p class="lead">VCDesign は、<a href="./value-continuity/">Value Continuity</a> を<strong>判断と責任</strong>の面から実装する方法論です。</p>
-
-  <blockquote class="canon">
-    <p>Value Continuity とは、</p>
-    <p class="big">変化や失敗があっても、次の価値を生み出せる状態を継続すること。</p>
-    <p>その中心原則（Value Asymmetry Principle）は、</p>
-    <p class="big">Upside は伝播可能にする。Downside は伝播させない。</p>
-    <cite>出典：<a href="https://github.com/value-continuity/value-continuity/blob/main/README.md">value-continuity/value-continuity README</a>（定義と原則の正本）</cite>
-  </blockquote>
-
-  <p>「伝播可能にする」は、自動で広げることではありません。良い結果が次へ広がれる道を開いておき、実際に広げるかどうかは判断（Expand）で決めます。</p>
+  <p class="lead"><strong>AIと人が動く仕組みのための、5つの設計原則</strong></p>
+  <p>VCDesign（Value Continuity Design）は、業務システムや設備、組織を設計するときの原則です。<br>
+  「どう作るか」ではなく、作られた後の価値を、時間の中でどう守るかを扱います。</p>
+  <p>何を止め、何を進め、その責任をどこに置くか。設計をAIに任せても人に残る判断を、動かす前に決めておくためにあります。</p>
 </section>
 
-<h2 id="what">VCDesign が定めること</h2>
-<p class="lead"><strong>誰が、何を根拠に、6つの判断のどれで閉じ、残ったものを誰が持ち続けるか。</strong></p>
-<p>Value Continuity の定義と原則は正本にあり、VCDesign では定義し直しません。VCDesign は、それを現場の判断と責任の記録として実装し、検査できる形にします。</p>
-<p>判断の所在と責任の帰属が説明できない状態では、実装を始めません（実装境界事前定義）。</p>
-
-<h2 id="six">芯の6つ</h2>
-<div class="table-wrap">
-<table>
-  <thead><tr><th scope="col">芯</th><th scope="col">VCDesign が定めること</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><a href="./core/#delta">Δ</a></th><td>宣言した期待（前提と価値）との差。向きを持つ。Negative Δ は伝播させず、Positive Δ は伝播可能にする</td></tr>
-    <tr><th scope="row"><a href="./core/#responsibility">責任</a></th><td>owner、人間の最終判断者、担当交代をまたぐ継続保有（点の責任は開始、線の責任が維持）</td></tr>
-    <tr><th scope="row"><a href="./core/#boundary">境界</a></th><td>損失は止め（containment）、根拠は通し（basis_flow）、結論は確かめ直す（revalidation）</td></tr>
-    <tr><th scope="row"><a href="./decision/">判断</a></th><td>6語（Proceed / Expand / Limit / Reframe / Defer / Retire）だけを使い、判断ゲート1つで閉じる</td></tr>
-    <tr><th scope="row"><a href="./core/#declaration">宣言</a></th><td>案件ごとに、残すもの（保有者付き）、広がりの兆候、最大損失、可逆性、依存先</td></tr>
-    <tr><th scope="row"><a href="./core/#metrics">指標</a></th><td>5原則（残す・見つける・閉じる・試す・伝える）の順に並ぶ芯の17件</td></tr>
-  </tbody>
-</table>
-</div>
-<p>AI 統制（AI は最終責任を持たない、LLM の配置、時間定数の分離、エージェントの実行ゲート）は、芯の外に置いた VCDesign 固有の<a href="./ai/">拡張</a>です。</p>
-
-<h2 id="order">5原則の順に確かめる</h2>
-<p>Value Continuity の5原則は、この順番に意味があります。VCDesign の判断ゲートも、指標も、この順に並んでいます。</p>
-<ol class="steps">
-  <li><strong>残す</strong><span>業務・担当・技術が変わっても残るものを、先に決める</span></li>
-  <li><strong>見つける</strong><span>平均的な改善量ではなく、再利用によって大きく広がる兆候を見る</span></li>
-  <li><strong>閉じる</strong><span>悪い広がりは予測せず、境界で止める</span></li>
-  <li><strong>試す</strong><span>戻せる範囲で変更する</span></li>
-  <li><strong>伝える</strong><span>結論ではなく、根拠を次の判断へ渡す</span></li>
+<h2 id="principles">5つの設計原則</h2>
+<ol>
+  <li>原則は止める</li>
+  <li>公開した責任プールに入れたら、進んでいい</li>
+  <li>プールは、決めた周期で目的に戻す</li>
+  <li>自分で閉じない目的は、受諾を得て他のループへ渡す</li>
+  <li>渡せないものは、自分のプールに残す</li>
 </ol>
-<p class="source">各原則の一文は正本 README §3 から引用しています。</p>
-<p>確認を終えたら、人間が6語のいずれかで判断を閉じます。詳しくは<a href="./decision/">判断</a>へ。</p>
+<p><strong>ループ</strong>とは、目的を決め、実行し、差を見て直す、ひと回りの仕組みのこと。業務も、システムも、AIエージェントも、それぞれがループである。</p>
+<p><strong>目的</strong>とは、価値を守るための、今の決めごとのこと。守るのは目的そのものではなく、変化や失敗があっても、次の価値を生み出せる状態である。そのために、目的は変えてよい。</p>
+<p><strong>責任プール</strong>とは、「まだ漏れがあるかもしれない。それでも引き受ける」と決めたものの置き場のこと。</p>
+<p>公開とは、誰にでも見せることではない。影響を受ける人に、存在を隠さないことである。隠せば、黙認と変わらない。そして、入れた人を責めてはならない。責めれば、皆が隠すようになる。</p>
+<p>周期は、取り返しがつかなくなるより短く決める。周期を待たずに見直す条件も、あわせて決めておく。</p>
+<p>承認は点、保有は線である。引き受けた人が去るときは、プールごと次の人へ渡す。</p>
+<p>何が価値かを見つけるのは、この原則の手前の仕事である。現場に潜り、全体に戻る。その往復で見つける。もとになる考え方は <a href="./value-continuity/">Value Continuity</a> にまとめている。VCDesignは、見つけた価値を失わないためにある。</p>
 
-<h2 id="start">どこから読むか</h2>
-<ul class="cards">
-  <li class="card">
-    <h3><a href="./examples/">製造・OT/IT の現場で</a></h3>
-    <p>設備データの収集、担当交代、工場の AI エージェント。架空の現場で、宣言と判断がどう記録されるかを見る。</p>
-  </li>
-  <li class="card">
-    <h3><a href="./ai/">AI エージェントを業務に入れる</a></h3>
-    <p>能力は権限ではない。4つのループ、LLM の置き場所、実行前のゲート、停止の設計。</p>
-  </li>
-  <li class="card">
-    <h3><a href="./value-continuity/">思想から読む</a></h3>
-    <p>Value Continuity の定義、非対称の原則、5原則、判断の6語を正本の言葉で。</p>
-  </li>
-  <li class="card">
-    <h3><a href="./core/">仕組みを知る</a></h3>
-    <p>芯の6つを1ページで。5原則ごとに、VCDesign のどの仕組みで実装しているか。</p>
-  </li>
-  <li class="card">
-    <h3><a href="./migration/">v1 を使っていた</a></h3>
-    <p>v2 は v1 と互換性がありません。語彙と記録の読み替え表と、旧ページの行き先。</p>
-  </li>
-  <li class="card">
-    <h3><a href="./projects/">関連プロジェクト</a></h3>
-    <p>VC-AD、TDDD、VMS、Value Review、Re-derivation Layer、Continuity Claim Protocol、idk-lamp.org。</p>
-  </li>
-</ul>
+<h2 id="why">なぜ必要か</h2>
 
-<h2 id="specs">Specs を参照する</h2>
-<p>このサイトは説明です。規範は <a href="https://github.com/VCDesign-org/vcdesign">github.com/VCDesign-org/vcdesign</a> の仕様にあります。設計支援や判断支援、コード生成のために生成 AI へ渡すときは、GitHub の YAML をそのまま渡すのが最短です。</p>
-<p>VCDesign v2 の authority は次の3ファイルです（Core, Metrics, Policies）。</p>
+<h3>目的が正しくても、壊れるから。</h3>
+<p>「侵入させない」という目的に、迷う人はいない。それでも破られる。消し忘れた一つのアカウント、更新を見送った一台の機器。守る側は全部をそろえなければならず、攻める側は一つ見つければいい。</p>
+
+<h3>漏れは、見えないから。</h3>
+<p>間違えたことは結果に出る。やらなかったことは、何も出さない。破られる日まで、画面は正常のままだ。</p>
+
+<h3>善意で、境界を越えるから。</h3>
+<p>「画面を直して」と頼んだら、データの検査まで静かに変わっていた。悪意はない。人でも、AIでも起きる。できることと、してよいことは違う。</p>
+
+<h3>最適化は、止まらないから。</h3>
+<p>AIは与えられた目的に向かって、常に最適化を続ける。目的に書かれていないものは、無駄に見える。だから削られる。数字は良くなり、誰も止めない。削られたものが何を支えていたかは、崩れたときに初めて分かる。</p>
+
+<h3>責任は、自動化されないから。</h3>
+<p>すべて止めれば、何も変わらない。とりあえず進めれば、現場が責めを負う。だから、進んでよい条件を先に設計する。</p>
+
+<h2 id="where">どこで使うか</h2>
+
+<h3>すべてに使うものではない。</h3>
+<p>戻せて、すぐ気づけるものは、走りながら直せばいい。AIの時代には、その方が速い。ただし、同じ場所を何度も直しているなら、直すべきはそこではなく、目的の方だ。</p>
+<p>VCDesignが要るのは、<strong>速さでは抜けられない場所</strong>である。<br>
+気づいたときには、もう戻せないもの。壊れていることが、見えないもの。</p>
+
+<h3>設計も、AIがする時代に。</h3>
+<p>AIが出す設計は、まだ案である。人が受け入れたとき、初めて目的になる。<br>
+だから5つの原則は、作るための指示から、受け取るための問いになる。</p>
 <ul>
-  <li><a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/core.yaml"><code>specs/core/core.yaml</code></a> — Δ・判断・宣言・責任・境界の規則</li>
-  <li><a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/policies.yaml"><code>specs/core/policies.yaml</code></a> — 判断ゲート、責任・説明・停止の規則、AI 拡張</li>
-  <li><a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/metrics.yaml"><code>specs/core/metrics.yaml</code></a> — 5原則の順に並ぶ芯の指標</li>
+  <li>どうなったら、止まるのか</li>
+  <li>分からないまま進めたことは、何か</li>
+  <li>それを、いつ見直すのか</li>
+  <li>誰に任せたのか。相手は承知しているか</li>
+  <li>結局、こちらに何が残るのか</li>
 </ul>
-<p>適合判定の起点は <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/axioms.yaml"><code>specs/core/axioms.yaml</code></a>（A1〜A5）です。全体の地図は <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/map.md">Specification Map</a>、正本との対応表は <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/implementation.md">implementation.md</a> にあります。</p>
+<p>作ることは任せられる。受け入れることは、任せられない。</p>
+
+<h2 id="history">成り立ち</h2>
+<p>大きな事故で初動が遅れたとき、悪かったのは人だろうか。その初動しか取れない設計だったのではないか。</p>
+<p>VCDesignの根には、この問いがある。</p>
+<p>約20年、4M（人・機械・材料・方法）で業務の流れを洗い出し、システムを作り、つないできた。2025年12月、「すべてが常に最適化される」という前提を置いて、その考え方を仕様としてまとめた。1年後、前提は現実になった。だから仕様を手放し、この5つに戻した。</p>
+<p>進める力は、これからも増えていく。<br>
+引き受ける側は、設計しなければ増えない。</p>
+
+<h2 id="reference">参考：仕様（過去の版）</h2>
+<p>この5つに戻る前、VCDesign は仕様（v2）として書かれていました。その解説と YAML は、参考として残しています。</p>
+<ul>
+  <li><a href="./core/">仕様の解説（v2）</a> — 芯、判断、事例、AI 拡張</li>
+  <li><a href="https://github.com/VCDesign-org/vcdesign">仕様（GitHub）</a> — <code>specs/</code> の YAML</li>
+  <li><a href="./projects/">関連プロジェクト</a></li>
+  <li><a href="./legacy/">過去の資料（v1 以前）</a></li>
+</ul>
 </main>
 <footer class="site-footer">
   <div class="inner">
     <ul>
-      <li><a href="https://github.com/VCDesign-org/vcdesign">仕様（GitHub）</a></li>
-      <li><a href="https://github.com/value-continuity/value-continuity">Value Continuity 正本（GitHub）</a></li>
-      <li><a href="./legacy/">過去の資料</a></li>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
     </ul>
-    <p>このサイトは説明です。規範は GitHub の <code>specs/</code> にあり、食い違う場合は仕様が優先します。</p>
     <p>© 2026 VCDesign</p>
   </div>
 </footer>

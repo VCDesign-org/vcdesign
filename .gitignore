@@ -6,3 +6,4 @@ repomix-output.txt
 .claude/
 .vscode/
 sync.sh
+DEPLOY.md
