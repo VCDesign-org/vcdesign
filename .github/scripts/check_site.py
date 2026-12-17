@@ -174,7 +174,9 @@ def main():
 
     # 4. reachability from the top pages
     seen = set()
-    stack = [Path("site/index.html"), Path("site/en/index.html")]
+    # The 404 pages are entry points too: nginx serves them for unknown URLs.
+    stack = [Path("site/index.html"), Path("site/en/index.html"),
+             Path("site/404.html"), Path("site/en/404.html")]
     while stack:
         page = stack.pop()
         if page in seen or page not in parsed:

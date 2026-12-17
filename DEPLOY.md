@@ -1,25 +1,89 @@
 # vcdesign.org の反映手順
 
-vcdesign.org は、手元の `site/` を rsync でレンタルサーバーへ同期して公開している。
-GitHub の main へのマージだけではサイトは切り替わらない。**マージのあと、この手順でアップロードしたときに切り替わる。**
+vcdesign.org は、hiro-base.jp・akeruka と同じ Lightsail インスタンス（52.192.183.176）の nginx で、`site/` をそのまま静的に配信している。
+ビルドはない。main の `site/` が変わると、GitHub Actions（`.github/workflows/deploy.yml`）が検査してから `scripts/deploy.sh` で反映する。
 
-```bash
-rsync -avz --delete \
-  -e "ssh -i ~/.ssh/mykey2.pem -p 8022 -o IdentitiesOnly=yes" \
-  --exclude ".git" \
-  --exclude "node_modules" \
-  --exclude "_tools" \
-  --exclude ".DS_Store" \
-  --exclude "README.md" \
-  ./site/ r3762884@www336.onamae.ne.jp:~/public_html/vcdesign.org/
+```text
+main への push（site/ の変更） ─▶ GitHub Actions
+                                   1. 検査（yamllint、validate_docs.sh）
+                                   2. rsync → /home/ec2-user/www/vcdesign.org/releases/<日時>/
+                                   3. current のシンボリックリンクを切り替え
 ```
 
-`--delete` があるため、**`site/` にないファイルはサーバーから消える**。
-サーバーにだけ置いたファイル（検索エンジンの所有権確認ファイル、`.htaccess` など）があれば、先に `site/` に入れるか `--exclude` に足す。
+- リリースごとにフォルダを分け、最後にリンクを切り替えるので、転送中に中途半端なページが見えることはない
+- 静的ファイルの入れ替えだけなので nginx の reload は不要（Actions に sudo 権限を持たせずに済む）
+- `--link-dest` で前回分をハードリンクするため、送るのは変更分だけ
+- 直近 5 世代を残す。切り戻しは `ln -sfn releases/<前の日時> current` だけ
+- `site/` の隠しファイル（`.gitignore`、`.DS_Store`）は送らない。nginx も隠しファイルは配信しない
+
+以前はお名前.com のレンタルサーバーに手作業の rsync で上げていた（2026-12 に移行）。
 
 ---
 
-## 1. マージ前（PR の段階）
+## 1. サーバー側（初回のみ）
+
+前提：`vcdesign.org` と `www.vcdesign.org` の DNS（A レコード）が 52.192.183.176 を向いていること。向いていないと certbot が失敗する。
+nginx の設定と公開フォルダは、DNS が届く前に用意しておく。設定がないと、vcdesign.org へのアクセスに nginx の既定のサイトが応答する。
+
+```bash
+mkdir -p /home/ec2-user/www/vcdesign.org/releases
+
+# nginx（このリポジトリの deploy/nginx/vcdesign.conf）
+sudo cp vcdesign.conf /etc/nginx/conf.d/vcdesign.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+nginx の root は `/home/ec2-user/www/vcdesign.org/current`。初回の反映までは current が無いので 404 になる。
+反映（3 か 5）のあと、DNS が届く前でも次で表示を確かめられる。
+
+```bash
+curl -sI --resolve vcdesign.org:80:52.192.183.176 http://vcdesign.org/
+curl -sI --resolve vcdesign.org:80:52.192.183.176 http://vcdesign.org/en/
+```
+
+DNS が届いたら HTTPS にする。
+
+```bash
+sudo certbot --nginx -d vcdesign.org -d www.vcdesign.org --non-interactive --agree-tos --redirect
+```
+
+`deploy/nginx/vcdesign.conf` は IP ごとに速度（10 件/秒、瞬間 40 件まで）と同時接続（20）を制限している。
+同じインスタンスの hiro-base.jp と akeruka を、vcdesign.org への大量のアクセスで巻き込まないためである。
+超えたアクセスには 429 を返す。
+
+## 2. 反映用の SSH 鍵（vcdesign 専用）
+
+インスタンス既定の鍵を GitHub に登録すると、漏れたときにサーバー全体を操作される。vcdesign 専用の鍵を作り、ec2-user の authorized_keys に制限付きで追加する。
+
+```bash
+# 手元で作成
+ssh-keygen -t ed25519 -C "github-actions@vcdesign" -f ./vcdesign-deploy -N ''
+
+# サーバーの /home/ec2-user/.ssh/authorized_keys に 1 行追記（ポート転送などを禁止）
+no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA... github-actions@vcdesign
+
+# known_hosts 用のホスト鍵
+ssh-keyscan -t ed25519 52.192.183.176
+```
+
+不要になったら authorized_keys の該当行を消すだけで、他のサイトに影響なく無効化できる。
+
+## 3. GitHub の設定（vcdesign リポジトリ）
+
+Settings → Secrets and variables → Actions に登録する。
+
+| 種類 | 名前 | 値 |
+| --- | --- | --- |
+| Secret | `DEPLOY_HOST` | `52.192.183.176` |
+| Secret | `DEPLOY_USER` | `ec2-user` |
+| Secret | `DEPLOY_SSH_KEY` | `vcdesign-deploy`（専用の秘密鍵）の中身 |
+| Secret | `DEPLOY_KNOWN_HOSTS` | `ssh-keyscan` の出力（未登録なら毎回 keyscan するが、なりすましに弱い） |
+| Variable | `DEPLOY_PATH` | 省略時 `/home/ec2-user/www/vcdesign.org` |
+
+`DEPLOY_HOST` と `DEPLOY_SSH_KEY` が未登録の間は、Actions は検査だけ行い反映を飛ばす。
+登録後の初回は、Actions の deploy-site を手動実行（Run workflow）すれば、site/ を変えなくても反映できる。
+
+## 4. マージ前（PR の段階）
 
 1. CI が通っていることを確認する。手元でも同じ検査を実行できる。
 
@@ -40,54 +104,16 @@ rsync -avz --delete \
    # http://localhost:8000/v1/  過去の資料（v1 以前）
    ```
 
-## 2. マージ後のアップロード
+## 5. 手元から反映する場合
 
-1. main を最新にする。
+```bash
+DEPLOY_HOST=52.192.183.176 DEPLOY_USER=ec2-user DEPLOY_PATH=/home/ec2-user/www/vcdesign.org \
+  DEPLOY_SSH_KEY=~/.ssh/vcdesign-deploy bash scripts/deploy.sh
+```
 
-   ```bash
-   git switch main
-   git pull origin main
-   ```
+リポジトリのルートで、main を最新にしてから実行する。
 
-2. `site/` に余計なファイルがないことを確かめる。`site/.gitignore` で無視しているファイル（`repo/` など）も rsync ではアップロードされる。
-
-   ```bash
-   git status --short --ignored site/
-   # 何も表示されなければよい（.DS_Store は rsync で除外される）
-   ```
-
-3. サーバー上の現行サイトを控えておく（戻すため）。
-
-   ```bash
-   ssh -i ~/.ssh/mykey2.pem -p 8022 -o IdentitiesOnly=yes r3762884@www336.onamae.ne.jp \
-     'tar czf ~/vcdesign-backup-$(date +%Y%m%d%H%M).tgz -C ~/public_html vcdesign.org'
-   ```
-
-4. **ドライラン**で、消えるファイルを確認する（`-n` を付けると何も変更しない）。
-
-   ```bash
-   rsync -avzn --delete \
-     -e "ssh -i ~/.ssh/mykey2.pem -p 8022 -o IdentitiesOnly=yes" \
-     --exclude ".git" --exclude "node_modules" --exclude "_tools" \
-     --exclude ".DS_Store" --exclude "README.md" \
-     ./site/ r3762884@www336.onamae.ne.jp:~/public_html/vcdesign.org/ | grep '^deleting'
-   ```
-
-   バージョン別フォルダへの切り替え（2026-12）で消えるのは、次のフォルダの中身だけのはず。転送ページは置かない方針なので、旧 URL は 404 になる。これ以外の `deleting` が出たら、サーバーにだけ置いたファイルなので、止めて確認する。
-
-   ```text
-   core/ decision/ examples/ ai/ migration/          （→ v2/ へ移動）
-   en/core/ en/decision/ en/examples/ en/ai/ en/migration/
-   legacy/ en/legacy/                                 （→ v1/、en/v1/ へ移動。PDF 2つを含む）
-   ja/                                                （旧 URL の転送ページ）
-   constitution/ reality-fit/ vc-ad/                  （転送ページ。vc-ad/ の PDF は v1/vc-ad/ へ移動）
-   research/                                          （→ v1/research/ へ移動）
-   en/constitution/ en/reality-fit/ en/vc-ad/
-   ```
-
-5. 本番のアップロードを実行する（上のスクリプト）。
-
-## 3. アップロード後の確認
+## 6. 反映後の確認
 
 ```bash
 for u in / /en/ /value-continuity/ /tddd/ /projects/ /value-review/ /vms/ /vms/marketing/ /re-derivation-layer/ \
@@ -96,32 +122,25 @@ for u in / /en/ /value-continuity/ /tddd/ /projects/ /value-review/ /vms/ /vms/m
   printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://vcdesign.org$u")" "$u"
 done
 # すべて 200 であること。
+
+curl -s -o /dev/null -w '%{http_code}\n' https://vcdesign.org/no-such-page/   # 404（日本語の 404 ページ）
+curl -s -o /dev/null -w '%{http_code}\n' https://vcdesign.org/.gitignore      # 403 または 404
 ```
 
 ブラウザでも、日本語トップ、英語トップ、スマートフォン表示を一度ずつ確かめる。
 
-## 4. 戻し方
+## 切り戻し
 
-どちらかで戻す。
-
-- **控えから戻す**（3 で取った tar を使う）
-
-  ```bash
-  ssh -i ~/.ssh/mykey2.pem -p 8022 -o IdentitiesOnly=yes r3762884@www336.onamae.ne.jp \
-    'cd ~/public_html && mv vcdesign.org vcdesign.org.v2 && tar xzf ~/vcdesign-backup-YYYYMMDDHHMM.tgz'
-  ```
-
-- **git から戻す**：マージ直前のコミットを取り出して、同じ rsync を実行する。
-
-  ```bash
-  git switch --detach <マージコミット>^1
-  # 上の rsync を実行
-  git switch main
-  ```
+```bash
+ssh ec2-user@52.192.183.176
+cd /home/ec2-user/www/vcdesign.org && ls releases/   # 世代を確認
+ln -sfn releases/<戻したい日時> current
+```
 
 ## 構成
 
 転送ページは置かない。すべてのページは、トップ（日英）からリンクをたどって行けるようにする（CI が検査する）。
+404 ページ（`site/404.html`、`site/en/404.html`）は nginx が表示するので、検査では起点として扱う。
 
 | 場所 | 内容 |
 | --- | --- |
@@ -131,6 +150,8 @@ done
 | `site/v1/`、`site/en/v1/` | 過去の資料（v1 以前。歴史的ドキュメントの注意書きが必須。CI で検査） |
 | `site/assets/site.css` | 共通スタイル |
 | `site/css/`、`site/en/css/` | 過去の資料（v1）のページが使う、以前からのスタイル |
+| `deploy/nginx/vcdesign.conf` | サーバーの nginx 設定（`/etc/nginx/conf.d/` に置く） |
+| `scripts/deploy.sh` | 反映スクリプト |
 
 新しいページを足すときは、日本語と英語の両方に同じパスで置く（CI が対応を検査する）。
 v1 の語彙は、`v1/`、`v2/migration/`、`value-review/`、`vms/` の外では使わない（CI が検査する）。

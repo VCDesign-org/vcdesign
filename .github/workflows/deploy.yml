@@ -1,0 +1,64 @@
+name: deploy-site
+
+# main の site/ が変わったら、検査してから Lightsail に反映する（scripts/deploy.sh）。
+# サーバーの設定（DEPLOY_HOST / DEPLOY_SSH_KEY）が未登録のうちは検査だけ行う。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/deploy.sh'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate
+        run: |
+          which yamllint || pip install yamllint
+          yamllint -c .yamllint specs/**/*.yaml
+          bash .github/scripts/validate_docs.sh
+
+      - name: Check deploy settings
+        id: target
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -n "$HOST" ] && [ -n "$SSH_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::DEPLOY_HOST / DEPLOY_SSH_KEY が未登録のため、反映を飛ばしました"
+          fi
+
+      - name: Setup SSH
+        if: steps.target.outputs.enabled == 'true'
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::DEPLOY_KNOWN_HOSTS が未登録のため ssh-keyscan の結果を信用します（登録を推奨）"
+            ssh-keyscan -t ed25519,ecdsa,rsa "$HOST" > ~/.ssh/known_hosts
+          fi
+
+      - name: Deploy
+        if: steps.target.outputs.enabled == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/home/ec2-user/www/vcdesign.org' }}
+        run: DEPLOY_SSH_KEY="$HOME/.ssh/deploy_key" bash scripts/deploy.sh
