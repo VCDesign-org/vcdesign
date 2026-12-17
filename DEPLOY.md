@@ -6,7 +6,7 @@ vcdesign.org は、hiro-base.jp・akeruka と同じ Lightsail インスタンス
 ```text
 main への push（site/ の変更） ─▶ GitHub Actions
                                    1. 検査（yamllint、validate_docs.sh）
-                                   2. rsync → /home/ec2-user/www/vcdesign.org/releases/<日時>/
+                                   2. rsync → /home/vcdesign/www/vcdesign.org/releases/<日時>/
                                    3. current のシンボリックリンクを切り替え
 ```
 
@@ -15,6 +15,7 @@ main への push（site/ の変更） ─▶ GitHub Actions
 - `--link-dest` で前回分をハードリンクするため、送るのは変更分だけ
 - 直近 5 世代を残す。切り戻しは `ln -sfn releases/<前の日時> current` だけ
 - `site/` の隠しファイル（`.gitignore`、`.DS_Store`）は送らない。nginx も隠しファイルは配信しない
+- 反映は sudo 権限のない専用ユーザー `vcdesign` で行う。反映用の鍵が漏れても、書き換えられるのは vcdesign.org のファイルだけで、hiro-base.jp・akeruka・サーバーの設定には届かない
 
 以前はお名前.com のレンタルサーバーに手作業の rsync で上げていた（2026-12 に移行）。
 
@@ -26,14 +27,19 @@ main への push（site/ の変更） ─▶ GitHub Actions
 nginx の設定と公開フォルダは、DNS が届く前に用意しておく。設定がないと、vcdesign.org へのアクセスに nginx の既定のサイトが応答する。
 
 ```bash
-mkdir -p /home/ec2-user/www/vcdesign.org/releases
+# 反映専用のユーザー（sudo 権限なし）と公開フォルダ
+sudo useradd -m -s /bin/bash vcdesign
+sudo chmod 711 /home/vcdesign            # nginx がフォルダをたどれるように（中身の一覧は見せない）
+sudo -u vcdesign mkdir -p /home/vcdesign/www/vcdesign.org/releases
 
 # nginx（このリポジトリの deploy/nginx/vcdesign.conf）
 sudo cp vcdesign.conf /etc/nginx/conf.d/vcdesign.conf
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-nginx の root は `/home/ec2-user/www/vcdesign.org/current`。初回の反映までは current が無いので 404 になる。
+nginx の root は `/home/vcdesign/www/vcdesign.org/current`。初回の反映までは current が無いので 404 になる。
+
+certbot（下）は `/etc/nginx/conf.d/vcdesign.conf` に HTTPS の設定を書き足す。**証明書を取ったあとは、リポジトリの vcdesign.conf で上書きしない**（HTTPS の設定が消える）。変えるときは、サーバー上のファイルを直接直してから `sudo nginx -t` で確かめる。
 反映（3 か 5）のあと、DNS が届く前でも次で表示を確かめられる。
 
 ```bash
@@ -51,22 +57,29 @@ sudo certbot --nginx -d vcdesign.org -d www.vcdesign.org --non-interactive --agr
 同じインスタンスの hiro-base.jp と akeruka を、vcdesign.org への大量のアクセスで巻き込まないためである。
 超えたアクセスには 429 を返す。
 
-## 2. 反映用の SSH 鍵（vcdesign 専用）
+## 2. 反映用の SSH 鍵（vcdesign ユーザー専用）
 
-インスタンス既定の鍵を GitHub に登録すると、漏れたときにサーバー全体を操作される。vcdesign 専用の鍵を作り、ec2-user の authorized_keys に制限付きで追加する。
+GitHub に登録する鍵は、**ec2-user ではなく vcdesign ユーザーに登録する**。
+authorized_keys のオプション（`restrict` や `no-pty` など）が止めるのは転送や端末の割り当てで、コマンドの実行は止めない。
+`scripts/deploy.sh` も、この鍵でサーバー上のコマンドを実行する。ec2-user に登録すると、鍵が漏れたときに sudo を含めてサーバー全体を操作される。
+vcdesign ユーザーなら、書き換えられるのは `/home/vcdesign` の中だけになる（誰でも読めるファイルの閲覧などは残る）。
 
 ```bash
-# 手元で作成
-ssh-keygen -t ed25519 -C "github-actions@vcdesign" -f ./vcdesign-deploy -N ''
+# 手元（Mac）で作成。Actions と手元からの反映の両方で使う
+ssh-keygen -t ed25519 -C "deploy@vcdesign" -f ~/.ssh/vcdesign-deploy -N ''
+cat ~/.ssh/vcdesign-deploy.pub        # 次でサーバーに登録する公開鍵
 
-# サーバーの /home/ec2-user/.ssh/authorized_keys に 1 行追記（ポート転送などを禁止）
-no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA... github-actions@vcdesign
+# サーバーで、vcdesign ユーザーの authorized_keys に登録（restrict で転送などを禁止）
+sudo -u vcdesign bash -c 'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys' <<'EOF'
+restrict ssh-ed25519 AAAA... deploy@vcdesign
+EOF
 
-# known_hosts 用のホスト鍵
+# 手元で、つながることを確かめる（ホスト鍵も known_hosts 用に控える）
+ssh -i ~/.ssh/vcdesign-deploy vcdesign@52.192.183.176 'id; ls ~/www/vcdesign.org'
 ssh-keyscan -t ed25519 52.192.183.176
 ```
 
-不要になったら authorized_keys の該当行を消すだけで、他のサイトに影響なく無効化できる。
+不要になったら、vcdesign ユーザーの authorized_keys の該当行を消すだけで無効化できる。
 
 ## 3. GitHub の設定（vcdesign リポジトリ）
 
@@ -75,10 +88,10 @@ Settings → Secrets and variables → Actions に登録する。
 | 種類 | 名前 | 値 |
 | --- | --- | --- |
 | Secret | `DEPLOY_HOST` | `52.192.183.176` |
-| Secret | `DEPLOY_USER` | `ec2-user` |
+| Secret | `DEPLOY_USER` | `vcdesign` |
 | Secret | `DEPLOY_SSH_KEY` | `vcdesign-deploy`（専用の秘密鍵）の中身 |
 | Secret | `DEPLOY_KNOWN_HOSTS` | `ssh-keyscan` の出力（未登録なら毎回 keyscan するが、なりすましに弱い） |
-| Variable | `DEPLOY_PATH` | 省略時 `/home/ec2-user/www/vcdesign.org` |
+| Variable | `DEPLOY_PATH` | 省略時 `/home/vcdesign/www/vcdesign.org` |
 
 `DEPLOY_HOST` と `DEPLOY_SSH_KEY` が未登録の間は、Actions は検査だけ行い反映を飛ばす。
 登録後の初回は、Actions の deploy-site を手動実行（Run workflow）すれば、site/ を変えなくても反映できる。
@@ -107,7 +120,7 @@ Settings → Secrets and variables → Actions に登録する。
 ## 5. 手元から反映する場合
 
 ```bash
-DEPLOY_HOST=52.192.183.176 DEPLOY_USER=ec2-user DEPLOY_PATH=/home/ec2-user/www/vcdesign.org \
+DEPLOY_HOST=52.192.183.176 DEPLOY_USER=vcdesign DEPLOY_PATH=/home/vcdesign/www/vcdesign.org \
   DEPLOY_SSH_KEY=~/.ssh/vcdesign-deploy bash scripts/deploy.sh
 ```
 
@@ -132,10 +145,33 @@ curl -s -o /dev/null -w '%{http_code}\n' https://vcdesign.org/.gitignore      # 
 ## 切り戻し
 
 ```bash
-ssh ec2-user@52.192.183.176
-cd /home/ec2-user/www/vcdesign.org && ls releases/   # 世代を確認
+ssh -i ~/.ssh/vcdesign-deploy vcdesign@52.192.183.176
+cd ~/www/vcdesign.org && ls releases/   # 世代を確認
 ln -sfn releases/<戻したい日時> current
 ```
+
+## 移行メモ：ec2-user から vcdesign ユーザーへ（2026-12、一度だけ）
+
+最初の公開は ec2-user の `/home/ec2-user/www/vcdesign.org` で行った。公開を止めずに vcdesign ユーザーへ移す手順。
+
+1. §1 のうち、vcdesign ユーザーと公開フォルダを作る（nginx の設定はまだ変えない）
+2. §2 で鍵を作って登録し、§5 で新しい場所へ反映する
+3. nginx が新しい場所を読めることを確かめる
+
+   ```bash
+   sudo -u nginx test -r /home/vcdesign/www/vcdesign.org/current/index.html && echo OK
+   ```
+
+4. nginx の root を切り替える。certbot の書き足した HTTPS の設定を残すため、ファイルを差し替えずに置き換える
+
+   ```bash
+   sudo sed -i 's#/home/ec2-user/www/vcdesign.org/current#/home/vcdesign/www/vcdesign.org/current#' /etc/nginx/conf.d/vcdesign.conf
+   grep -n 'root' /etc/nginx/conf.d/vcdesign.conf
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+
+5. §6 で確かめてから、古い場所を消す：`rm -rf /home/ec2-user/www/vcdesign.org`
+6. §3 で GitHub に登録し、Actions の deploy-site を手動実行して自動反映を確かめる
 
 ## 構成
 

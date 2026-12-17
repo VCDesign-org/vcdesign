@@ -60,5 +60,5 @@ jobs:
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/home/ec2-user/www/vcdesign.org' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/home/vcdesign/www/vcdesign.org' }}
         run: DEPLOY_SSH_KEY="$HOME/.ssh/deploy_key" bash scripts/deploy.sh

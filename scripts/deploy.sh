@@ -6,8 +6,8 @@
 #
 # 必要な環境変数:
 #   DEPLOY_HOST  例: 52.192.183.176
-#   DEPLOY_USER  例: ec2-user
-#   DEPLOY_PATH  例: /home/ec2-user/www/vcdesign.org
+#   DEPLOY_USER  例: vcdesign（sudo 権限のない反映専用ユーザー。ec2-user は使わない）
+#   DEPLOY_PATH  例: /home/vcdesign/www/vcdesign.org
 # 任意:
 #   DEPLOY_PORT (既定 22) / DEPLOY_SSH_KEY（秘密鍵のパス）/ KEEP_RELEASES (既定 5) / SITE_DIR (既定 site)
 set -euo pipefail
