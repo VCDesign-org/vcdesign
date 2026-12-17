@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系譜 — VCDesignが原則になるまで | VCDesign</title>
+<meta name="description" content="止められず、失敗できない現場での約20年から、仕様化を経て、5つの設計原則に戻るまでのVCDesignの系譜と、変わらなかった設計思想。">
+<link rel="canonical" href="https://vcdesign.org/lineage/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/lineage/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/lineage/">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../">VCDesign</a>
+    <a class="lang" href="../en/lineage/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">成り立ち</p>
+<h1>系譜 — VCDesignが原則になるまで</h1>
+<p class="lead">VCDesignは、止められず、失敗できない現場で、約20年にわたりシステムを設計し保全してきた経験を、AIが自律的に動く時代に向けて再編した設計原則です。</p>
+<p>その過程で、一度は設計思想をYAMLの仕様として定義しました。その後、AIの自律化が見えてきて、「すべてが常に最適化される」状態を誰もが思い描けるようになったとき、人のための設計原則へ戻しました。このページは、その変遷と、変わらなかった設計思想を示すものです。</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">時期</th><th scope="col">段階</th><th scope="col">中身</th></tr></thead>
+  <tbody>
+    <tr><td>約20年</td><td>止められない現場での設計と保全</td><td>業務の分解、検証できること、責任境界、現場での実行、継続運用</td></tr>
+    <tr><td>2025年12月</td><td>「すべてが常に最適化される」状態を前提にした再編</td><td>常に最適化する仕組みに対して、何を守り、どこで止めるのか</td></tr>
+    <tr><td>2026年</td><td>仕様化</td><td>判断・責任・境界・価値の継続をYAMLで定義し、公開</td></tr>
+    <tr><td>現在</td><td>5つの設計原則への回帰</td><td>AIに設計させるための仕様から、人が設計を引き受けるための原則へ</td></tr>
+  </tbody>
+</table>
+</div>
+
+<nav class="toc" aria-labelledby="toc-title">
+  <h2 id="toc-title">このページの内容</h2>
+  <ol>
+    <li><a href="#field">止められない現場での約20年</a></li>
+    <li><a href="#question">AIの自律化がもたらした問い</a></li>
+    <li><a href="#spec">設計思想の仕様化</a></li>
+    <li><a href="#principles">仕様から原則へ</a></li>
+    <li><a href="#dates">公開の記録</a></li>
+  </ol>
+</nav>
+
+<h2 id="field">1. 止められない現場での約20年</h2>
+<p>止めれば損失が出る。失敗すれば、取り返しがつかない。そういう場所で、システムを作り、つなぎ、保全してきました。</p>
+<p>原型は、業務の流れを4M（人・機械・材料・方法）で洗い出し、PDCAの各動作を次の4段で書く方法です。</p>
+<ol>
+  <li>点検箇所が明確で</li>
+  <li>点検できて</li>
+  <li>点検したか分かって</li>
+  <li>点検していなければフォローする</li>
+</ol>
+<p><strong>この4段が、そのままテスト項目になります。</strong>設計の記述と検証の記述が同じになる。対象がシステムでも設備でもAIでも、形は変わりません。</p>
+<p>この方法を使い続けるなかで、次の設計思想が残りました。右の列は、それが今の5つの設計原則のどれにつながったかを示します。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">現場での経験</th><th scope="col">そこから得た設計思想</th><th scope="col">今の設計原則</th></tr></thead>
+  <tbody>
+    <tr><td>点検し、未実施ならフォローする</td><td>設計と検証の一体化</td><td>—</td></tr>
+    <tr><td>自動化を、あえて止める</td><td>できることと、してよいことの分離</td><td>1. 原則は止める</td></tr>
+    <tr><td>できないことを先に宣言する</td><td>責任範囲の事前定義</td><td>2. 公開した責任プールに入れたら、進んでいい</td></tr>
+    <tr><td>判断や状態を後から辿る</td><td>時間をまたぐ責任と検証可能性</td><td>3. プールは、決めた周期で目的に戻す</td></tr>
+    <tr><td>業務の受け渡しを明確にし、相手が引き取れる形で渡す</td><td>受け取る側からの設計</td><td>4. 自分で閉じない目的は、受諾を得て他のループへ渡す</td></tr>
+    <tr><td>相手が引き受けられないものを、渡したことにしない</td><td>責任の継続保有</td><td>5. 渡せないものは、自分のプールに残す</td></tr>
+    <tr><td>経験の少ないチームで業務を分担する</td><td>専門性に依存しない設計記述と、実行できる力に応じた委譲</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+<p>5つ目の原則は、4つ目の受け渡しが成り立たなかったときの、責任の扱いでもあります。</p>
+<p>経験の少ないチームでの分担（何を自分たちでやり、何を外に出すか）は、相手をAIに変えて <a href="../v1/vc-ad/">VC-AD</a>（AIの動き方）と <a href="../tddd/">TDDD</a>（人の動き方）になりました。判断や状態を後から辿る経験は、<a href="../re-derivation-layer/">Re-derivation Layer</a> につながっています。</p>
+
+<h2 id="question">2. AIの自律化がもたらした問い</h2>
+<p>AIが自律的に動く仕組みを企画するなかで、次の問いを立てました。</p>
+<p><strong>大きな事故で初動が遅れたとき、悪かったのは人か。その初動しか取れない設計だったのではないか。</strong></p>
+<p>責任を人の判断だけに求めるのではなく、その判断を生んだ設計にも問いを向けるものです。この問いは経験から直接出てきたものではなく、経験を踏まえて立てたものです。</p>
+
+<h2 id="spec">3. 設計思想の仕様化</h2>
+<p>2025年12月、「すべてが常に最適化される」という前提を置いて、これまでの設計思想を再編しました。当時、その状態はまだ想像の中の前提で、どう扱うかを仕様として書き起こす必要がありました。2026年1月にリポジトリとして公開し、判断・責任・境界・価値の継続をYAMLの仕様として定義しました。仕様は v1、v2 と改訂を重ねています。</p>
+
+<h2 id="principles">4. 仕様から原則へ</h2>
+<p>1年後、AIの自律化が見えてきたことで、すべてが常に最適化される状態は、誰にでも思い描けるものになりました。AIが設計と実装を担えるようになったことで、VCDesignが具体的な設計方法まで規定する必要性は薄れました。むしろ重要になったのは、その設計を人が引き受けるための原則です。そこで仕様を手放し、5つの設計原則に戻しました。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">仕様（〜2026年）</th><th scope="col">5つの設計原則（現在）</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">役割</th><td>設計の進め方を規定する</td><td>設計を受け入れる条件を示す</td></tr>
+    <tr><th scope="row">表現</th><td>YAMLによる仕様</td><td>人が読んで分かる原則</td></tr>
+    <tr><th scope="row">主な問い</th><td>どう作るか</td><td>引き受けられるか</td></tr>
+  </tbody>
+</table>
+</div>
+<p>仕様は、失敗したから手放したのではありません。作る側の力が変わったことで、VCDesignが担う役割が変わりました。仕様は参考として残しています。</p>
+
+<p>業務システムを設計していたときも、AIが動く仕組みを設計するいまも、問いは変わっていません。</p>
+<p><strong>誰が引き受けるのか。引き受けた人は、それを続けられるのか。</strong></p>
+<p>変わったのは、作る側の力です。作る側が変わったからこそ、引き受ける側の原則を残しました。</p>
+
+<h2 id="dates">5. 公開の記録</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">対象</th><th scope="col">リポジトリ</th><th scope="col">初回コミット</th></tr></thead>
+  <tbody>
+    <tr><td>idk-lamp</td><td><a href="https://github.com/idk-lamp-org/idk-lamp">idk-lamp-org/idk-lamp</a></td><td>2026-01-10</td></tr>
+    <tr><td>VCDesign</td><td><a href="https://github.com/VCDesign-org/vcdesign">VCDesign-org/vcdesign</a></td><td>2026-01-26</td></tr>
+  </tbody>
+</table>
+</div>
+<p>公開日は、リポジトリで確かめられる初回コミットの日付を基準にしています。内容や名称、仕様が更新されても、この日付と最初の問題意識は上書きしません。</p>
+<p>過去の仕様は、<a href="../v2/">仕様の解説（v2）</a>と<a href="../v1/">過去の資料（v1 以前）</a>に残しています。</p>
+<p><a href="../">トップへ戻る</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>
