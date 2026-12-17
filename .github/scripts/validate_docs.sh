@@ -105,8 +105,14 @@ PY
   fi
 }
 
-check_contains README.md "Authority Declaration" \
-  "Authority Declaration not found in README.md"
+# README leads with the five design principles; the v2 specification is
+# described under a reference section.
+check_contains README.md "Five design principles" \
+  "Five design principles not found in README.md"
+check_contains README.ja.md "5つの設計原則" \
+  "5つの設計原則 not found in README.ja.md"
+check_contains README.md "Reference: the specification \\(v2\\)" \
+  "Reference section not found in README.md"
 check_contains README.md "core/core.yaml" \
   "core/core.yaml not referenced in README.md"
 check_contains README.md "core/policies.yaml" \
@@ -140,9 +146,9 @@ done
 
 # v2 explanation pages are kept as reference and say so at the top.
 for page in value-continuity core decision examples ai migration; do
-  check_contains "site/$page/index.html" "参考資料（仕様 v2）" \
+  check_contains "site/$page/index.html" "このページは仕様（v2）の解説です。現在のVCDesignは、" \
     "Reference notice not found in site/$page/index.html"
-  check_contains "site/en/$page/index.html" "Reference \\(specification v2\\)" \
+  check_contains "site/en/$page/index.html" "This page explains specification v2\\. VCDesign today is " \
     "Reference notice not found in site/en/$page/index.html"
 done
 

@@ -32,9 +32,9 @@ design assistance, judgment support, and code generation.
 Implementation must not begin unless the locus of judgment and the attribution of responsibility are explainable
 (**Implementation Boundary Predefinition**).
 
-### VCDesign Authority Declaration
+### The three central files of specification v2
 
-The authority of VCDesign v2 is:
+Specification v2 centres on these three files:
 
 - core/core.yaml
 - core/policies.yaml
@@ -52,7 +52,7 @@ the boundary pattern implements the core; the catalog is a collection of domain 
 | Boundary | Losses are stopped (containment), basis passes (basis_flow), conclusions are revalidated |
 | Decision | Only the six words — Proceed, Expand, Limit, Reframe, Defer, Retire — through one judgment gate |
 | Declaration | Per case: what remains (with a holder), spread signals, max loss, reversibility, dependencies |
-| Metrics | Seventeen core metrics ordered by the five principles: keep, find, close, try, pass on |
+| Metrics | Seventeen core metrics ordered by the five principles of Value Continuity: keep, find, close, try, pass on |
 
 AI governance (AI never holds final responsibility, LLM placement, temporal separation, agent execution gates)
 is kept as a VCDesign-specific **extension** outside the core.
@@ -63,21 +63,21 @@ See the **[Specification Map](specs/map.md)**.
 
 1. [Value Continuity](https://github.com/value-continuity/value-continuity) — the principle
 2. [specs/core/implementation.md](specs/core/implementation.md) — how VCDesign implements it, and the migration table from v1
-3. [specs/core/core.yaml](specs/core/core.yaml), [policies.yaml](specs/core/policies.yaml), [metrics.yaml](specs/core/metrics.yaml) — the authority
+3. [specs/core/core.yaml](specs/core/core.yaml), [policies.yaml](specs/core/policies.yaml), [metrics.yaml](specs/core/metrics.yaml) — the centre of specification v2
 4. [specs/examples/](specs/examples/) — three worked examples
 
 ### Directory Structure
 
-- **[specs/core/](specs/core/)** — authority, axioms, schemas, implementation guide, glossary
+- **[specs/core/](specs/core/)** — the three central files, axioms, schemas, implementation guide, glossary
 - **[specs/patterns/](specs/patterns/)** — the boundary pattern (guard, containment, basis_flow, revalidation)
 - **[specs/catalog/](specs/catalog/)** — chapters and responsibility boundaries (B1–B17)
 - **[specs/examples/](specs/examples/)** — applications
 - **[specs/validation/](specs/validation/)** — conformance checklist
-- **[docs/](docs/)** — explanatory frame for the AI extension (not authority)
+- **[docs/](docs/)** — explanatory frame for the AI extension (not part of the specification)
 
 ## Status
 
-VCDesign is complete as the five principles above. The specification (v2) in `specs/` is kept for reference. v2 is not compatible with v1; see the migration table in `specs/core/implementation.md`.
+VCDesign is complete as the five design principles above. The specification (v2) in `specs/` is kept for reference. v2 is not compatible with v1; see the migration table in `specs/core/implementation.md`.
 
 ## License
 

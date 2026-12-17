@@ -31,9 +31,9 @@ VCDesign が定めるのは、誰が、何を根拠に、6つの判断のどれ�
 **実行可能な設計言語** です。
 判断の所在と責任の帰属が説明できない状態で、実装を開始してはなりません（**実装境界事前定義**）。
 
-### VCDesign Authority 宣言
+### 仕様 v2 の中心となる3ファイル
 
-VCDesign v2 の authority は次の3ファイルです。
+仕様 v2 の中心は、次の3ファイルです。
 
 - core/core.yaml
 - core/policies.yaml
@@ -51,7 +51,7 @@ catalog は領域の事例集です。
 | 境界 | 損失は止め（containment）、根拠は通し（basis_flow）、結論は確かめ直す（revalidation） |
 | 判断 | 6語（Proceed / Expand / Limit / Reframe / Defer / Retire）だけを使い、判断ゲート1つで閉じる |
 | 宣言 | 案件ごとに、残すもの（保有者付き）、広がりの兆候、最大損失、可逆性、依存先 |
-| 指標 | 5原則（残す・見つける・閉じる・試す・伝える）の順に並ぶ芯の17件 |
+| 指標 | Value Continuity の5原則（残す・見つける・閉じる・試す・伝える）の順に並ぶ芯の17件 |
 
 AI 統制（AI は最終責任を持たない、LLM の配置、時間定数の分離、エージェントの実行ゲート）は、
 VCDesign 固有の **拡張** として芯の外に置いています。
@@ -62,21 +62,21 @@ VCDesign 固有の **拡張** として芯の外に置いています。
 
 1. [Value Continuity](https://github.com/value-continuity/value-continuity) — 思想
 2. [specs/core/implementation.md](specs/core/implementation.md) — VCDesign での実装と、v1 からの移行表
-3. [specs/core/core.yaml](specs/core/core.yaml)、[policies.yaml](specs/core/policies.yaml)、[metrics.yaml](specs/core/metrics.yaml) — authority
+3. [specs/core/core.yaml](specs/core/core.yaml)、[policies.yaml](specs/core/policies.yaml)、[metrics.yaml](specs/core/metrics.yaml) — 仕様 v2 の中心
 4. [specs/examples/](specs/examples/) — 適用例3本
 
 ### ディレクトリ構造
 
-- **[specs/core/](specs/core/)** — authority、axioms、schema、実装ガイド、用語集
+- **[specs/core/](specs/core/)** — 中心の3ファイル、axioms、schema、実装ガイド、用語集
 - **[specs/patterns/](specs/patterns/)** — 境界パターン（guard、containment、basis_flow、revalidation）
 - **[specs/catalog/](specs/catalog/)** — chapters と責任境界 B1〜B17
 - **[specs/examples/](specs/examples/)** — 適用例
 - **[specs/validation/](specs/validation/)** — 適合チェック
-- **[docs/](docs/)** — AI 拡張の説明枠（authority ではない）
+- **[docs/](docs/)** — AI 拡張の説明枠（仕様ではない）
 
 ## ステータス
 
-VCDesign は上の5つの原則で完成としました。`specs/` の仕様（v2）は参考資料です。v2 は v1 と互換性がありません。読み替えは `specs/core/implementation.md` の移行表を参照してください。
+VCDesign は上の5つの設計原則で完成としました。`specs/` の仕様（v2）は参考資料です。v2 は v1 と互換性がありません。読み替えは `specs/core/implementation.md` の移行表を参照してください。
 
 ## ライセンス
 
