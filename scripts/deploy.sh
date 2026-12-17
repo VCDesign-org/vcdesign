@@ -31,8 +31,9 @@ echo "==> $REMOTE:$RELEASES/$RELEASE へ転送"
 ssh "${SSH_OPTS[@]}" "$REMOTE" "mkdir -p '$RELEASES'"
 PREV="$(ssh "${SSH_OPTS[@]}" "$REMOTE" "readlink '$DEPLOY_PATH/current' || true")"
 
-# 隠しファイル（site/.gitignore、.DS_Store）は送らない
-RSYNC_OPTS=(-az --delete --chmod=D755,F644 --exclude '.*')
+# 隠しファイル（site/.gitignore、.DS_Store）は送らない。
+# macOS 標準の rsync（openrsync、2.6.9）は --chmod に対応しないので、権限は転送後にサーバー側で揃える
+RSYNC_OPTS=(-az --delete --exclude '.*')
 # readlink は相対パス（releases/<日時>）を返すが、--link-dest は転送先からの相対になるので絶対パスにする
 case "$PREV" in
   "") ;;
@@ -41,10 +42,13 @@ case "$PREV" in
 esac
 rsync "${RSYNC_OPTS[@]}" -e "ssh ${SSH_OPTS[*]}" "$SRC/" "$REMOTE:$RELEASES/$RELEASE/"
 
-echo "==> current を切り替え、古いリリースを削除（$KEEP 世代を保持）"
+echo "==> 権限を揃え、current を切り替え、古いリリースを削除（$KEEP 世代を保持）"
 ssh "${SSH_OPTS[@]}" "$REMOTE" bash -s -- "$DEPLOY_PATH" "$RELEASE" "$KEEP" <<'EOS'
 set -euo pipefail
 cd "$1"
+# nginx が読めるように、ディレクトリは 755、ファイルは 644 にする
+find "releases/$2" -type d -exec chmod 755 {} +
+find "releases/$2" -type f -exec chmod 644 {} +
 ln -sfn "releases/$2" current.tmp && mv -Tf current.tmp current
 ls -1d releases/*/ | sort -r | tail -n +"$(( $3 + 1 ))" | xargs -r rm -rf
 EOS
