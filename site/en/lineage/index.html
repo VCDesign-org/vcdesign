@@ -26,14 +26,20 @@
 
 <h2 id="origin">1. Origin — twenty years where nothing can stop</h2>
 <p>Stopping costs money. Failing cannot be undone. In places like that, systems were planned, built, connected and maintained.</p>
-<p>The design tool was a method: map the flow of work through the 4Ms (man, machine, material, method), and write each PDCA step in four stages.</p>
-<ol>
-  <li>the inspection point is clear,</li>
-  <li>it can be inspected,</li>
-  <li>you can tell whether it was inspected,</li>
-  <li>if it was not, it is followed up.</li>
-</ol>
-<p><strong>These four stages are the test items.</strong> The design description and the verification description are the same, and the shape does not change whether the target is a system, equipment or AI. The method was born as a shared language for asking users about requirements, built in the vocabulary of the people on site from the start.</p>
+<p>The flow of work was mapped through the 4Ms (man, machine, material, method), and each action written in a form that can be verified. For server uptime monitoring, for example, these are the four stages:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Design requirement</th><th scope="col">Server monitoring example</th></tr></thead>
+  <tbody>
+    <tr><td>1. The inspection point is clear</td><td>The servers and items to monitor are defined</td></tr>
+    <tr><td>2. It can be inspected</td><td>The server's state can be obtained</td></tr>
+    <tr><td>3. You can tell whether it was inspected</td><td>When monitoring ran, and its result, can be checked</td></tr>
+    <tr><td>4. If it was not, it is followed up</td><td>A notification goes out even when monitoring itself stops</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>These four stages are the test items.</strong> The design description and the verification description are the same.</p>
+<p>A server with no fault is not the same as a fault nobody could check for. At design time, define not only the action but also what happens when the action does not run. This holds whether the target is equipment, a business system or AI. The method was born as a shared language for asking users about requirements, built in the vocabulary of the people on site from the start.</p>
 <p>Working this way, the same decisions kept returning:</p>
 <ul>
   <li>where settling a result takes a person's judgment, deliberately stop automation, even when it is technically possible;</li>
@@ -64,6 +70,7 @@
 <h2 id="now">5. Now — from specification to five principles (December 2026)</h2>
 <p>A year later, as autonomous AI came into view, a state in which everything is always being optimized became something anyone could picture. Three things were settled.</p>
 <h3>Autonomy did not wait for governance</h3>
+<p>In December 2026, OpenAI announced <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> together with Persistent Mode, in which AI keeps working on its own for hours. AI that keeps working autonomously became real.</p>
 <p>The expectation was that governance would be in place first and autonomy would follow. Autonomy came first. Society does not wait for risk to disappear; it moves forward accepting risk. That is exactly why principles that stop the spread of losses are still needed.</p>
 <h3>The thinking and the principles were separated</h3>
 <p>What value is, and how to keep the ability to create the next value, belongs to <a href="../value-continuity/">Value Continuity</a>. Where to stop, on what conditions to proceed, and who keeps holding the responsibility to protect that value, belongs to VCDesign. The separation began in the autumn and was made clear in December. With it, what had been spread across several loops and a complex specification came together as five.</p>
