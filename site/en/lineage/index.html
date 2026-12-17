@@ -57,12 +57,12 @@
 
 <h2 id="spec">3. Specification — a design method for the AI era (from January 2026)</h2>
 <p>AI at the time could write individual pieces of code, but could not make a whole system hold together. People designing the whole, AI implementing a decided scope: with that division assumed, design had to be written in a form AI could read.</p>
-<p>So judgment, responsibility, boundaries and value continuity were defined as a YAML specification, published in January 2026. People worked out the design with conversational AI, turned the specification into TODOs, and left implementation to code-generating AI. How people work went into <a href="../tddd/">TDDD</a>, how AI works into <a href="../v1/vc-ad/">VC-AD</a>: the old experience of deciding what an inexperienced team takes on and what it hands out, rebuilt with AI as the counterpart.</p>
+<p>So judgment, responsibility, boundaries and value continuity were defined as a YAML specification, published in January 2026. People worked out the design with conversational AI, turned the specification into TODOs, and left implementation to code-generating AI. How people work went into <a href="../tddd/">TDDD</a>, how AI works into <a href="../v1/vc-ad/">VC-AD</a>: the old experience of deciding what an inexperienced team takes on and what it hands out, rebuilt with AI as the counterpart. TDDD is still used and revised as a practice for development in the AI era. VC-AD is kept in the earlier materials, as a method made for the capabilities and limits of AI at the time.</p>
 <p>At the root of the specification was one question:</p>
 <p><strong>When the first response to a major accident came too late, were the people at fault? Or was it a design that allowed only that first response?</strong></p>
-<p>It does not place responsibility on human judgment alone; it also turns the question to the design that produced that judgment. Thinking about systems in which AI acts on its own, this question cannot be avoided. The specification assumed a state in which everything is always being optimized, and was revised as v1 and v2.</p>
+<p>It does not place responsibility on human judgment alone; it also turns the question to the design that produced that judgment. Thinking about systems in which AI acts on its own, this question cannot be avoided. The specification assumed a state in which AI keeps designing, implementing and improving without pause: a state in which everything is always being optimized, and was revised as v1 and v2.</p>
 
-<h2 id="time">4. Turn — designing the time of use (2026)</h2>
+<h2 id="time">4. Turn — designing the time of use (through 2026)</h2>
 <p>While rewriting the specification, the biggest discovery was bringing time into design.</p>
 <p>Systems used to be things you fixed in place, and the time spent building them was treated separately from the time they were used. If AI can keep developing, a system can keep changing while it is used. Taking that change as given, you design where value is produced, when judgments are made, and who takes them on. Not only the finished system, but <strong>the time it is used</strong> becomes the object of design.</p>
 <p>Loops that look at the gap and correct, separated time scales, responsibility metrics, ways to connect several loops: many concepts came out of this period. Some were organized well; some went in the wrong direction. The shape of an autonomous world was not yet visible, and much of it was worked out by imagining.</p>
@@ -73,7 +73,7 @@
 <p>In December 2026, OpenAI announced <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> together with Persistent Mode, in which AI keeps working on its own for hours. AI that keeps working autonomously became real.</p>
 <p>The expectation was that governance would be in place first and autonomy would follow. Autonomy came first. Society does not wait for risk to disappear; it moves forward accepting risk. That is exactly why principles that stop the spread of losses are still needed.</p>
 <h3>The thinking and the principles were separated</h3>
-<p>What value is, and how to keep the ability to create the next value, belongs to <a href="../value-continuity/">Value Continuity</a>. Where to stop, on what conditions to proceed, and who keeps holding the responsibility to protect that value, belongs to VCDesign. The separation began in the autumn and was made clear in December. With it, what had been spread across several loops and a complex specification came together as five.</p>
+<p>What value is, and how to keep the ability to create the next value, belongs to <a href="../value-continuity/">Value Continuity</a>. Where to stop, on what conditions to proceed, and who keeps holding the responsibility to protect that value, belongs to VCDesign. The separation began in autumn 2026 and was made clear in December. With it, what had been spread across several loops and a complex specification came together as five.</p>
 <h3>How to build was left to AI; how to take it on was kept</h3>
 <p>Now that AI can take on design and implementation, there is less need for VCDesign to prescribe concrete design methods. What matters more are the principles by which people take that design on. So the specification was let go, and VCDesign returned to <a href="../">five design principles</a>.</p>
 <div class="table-wrap">
@@ -93,17 +93,18 @@
 
 <h2 id="reference">Reference</h2>
 <h3 id="mapping">Experience on site and the five principles</h3>
+<p>A <strong>loop</strong> is one round of a mechanism: set a purpose, carry it out, look at the gap and correct. Work, systems and AI agents are each a loop. A <strong>responsibility pool</strong> is where you put what you have decided to take on even though there may still be gaps.</p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th scope="col">Experience on site</th><th scope="col">Design thinking it left</th><th scope="col">Today's design principle</th></tr></thead>
+  <thead><tr><th scope="col">Experience on site</th><th scope="col">Design thinking it left</th><th scope="col">Where it stands now</th></tr></thead>
   <tbody>
-    <tr><td>Inspecting, and following up what was not done</td><td>Design and verification as one</td><td>—</td></tr>
+    <tr><td>Inspecting, and following up what was not done</td><td>Design and verification as one</td><td>The basis for implementing and verifying each principle</td></tr>
     <tr><td>Deliberately stopping automation</td><td>Separating what can be done from what may be done</td><td>1. As a rule, stop.</td></tr>
     <tr><td>Declaring first what cannot be done</td><td>Defining the scope of responsibility in advance</td><td>2. Once it is in a disclosed responsibility pool, you may proceed.</td></tr>
     <tr><td>Tracing judgments and state afterwards</td><td>Responsibility and verifiability across time</td><td>3. Feed the pool back into the purpose, on a cycle you set.</td></tr>
     <tr><td>Making handovers explicit, and handing over in a form the other side can take</td><td>Designing from the receiving side</td><td>4. A purpose your own loop cannot close goes to another loop, once that loop accepts it.</td></tr>
     <tr><td>Not counting as handed over what the other side cannot take on</td><td>Keeping responsibility held</td><td>5. What cannot be handed over stays in your own pool.</td></tr>
-    <tr><td>Dividing work in a team short on experience</td><td>Design descriptions that do not depend on expertise, and delegating according to what each side can carry out</td><td>—</td></tr>
+    <tr><td>Dividing work in a team short on experience</td><td>Delegating according to what each side can carry out</td><td>The prototype of <a href="../v1/vc-ad/">VC-AD</a> and <a href="../tddd/">TDDD</a></td></tr>
   </tbody>
 </table>
 </div>
