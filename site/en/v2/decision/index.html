@@ -35,7 +35,7 @@
 <p class="eyebrow">The VCDesign core</p>
 <h1>Decisions</h1>
 <p class="lead">A human closes each Δ with one of six words. No other vocabulary is used. Every decision passes one judgment gate.</p>
-<p class="source">Specification (v2): <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/core.yaml">core.yaml</a> <code>decision</code> and <code>closure_loop</code>; <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/policies.yaml">policies.yaml</a> <code>judgment_gate</code>, <code>enforcement</code>, <code>temporal_governance</code>. Record format: <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/schema_log.yaml">schema_log.yaml</a>.</p>
+<p class="source">Specification (v2): <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/core.yaml">core.yaml</a> <code>decision</code> and <code>closure_loop</code>; <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/policies.yaml">policies.yaml</a> <code>judgment_gate</code>, <code>enforcement</code>, <code>temporal_governance</code>. Record format: <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/schema_log.yaml">schema_log.yaml</a>.</p>
 
 <nav class="toc" aria-labelledby="toc-title">
   <h2 id="toc-title">On this page</h2>
@@ -60,7 +60,7 @@
 </ul>
 
 <h2 id="six">2. The six words</h2>
-<p>The six words are the canonical Decision. VCDesign maps each to a handling of the declaration and a next state (<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/implementation.md">implementation.md</a> §3).</p>
+<p>The six words are the canonical Decision. VCDesign maps each to a handling of the declaration and a next state (<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/implementation.md">implementation.md</a> §3).</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">Decision</th><th scope="col">Meaning</th><th scope="col">Declaration</th><th scope="col">Next state</th></tr></thead>
@@ -112,7 +112,7 @@
   <li>A "small trial" without a narrowed declaration is not Limit. It is a trial without a ceiling and is stopped at the judgment gate.</li>
   <li>An average effect alone never justifies Expand.</li>
 </ul>
-<p>An Expand record from a fictional parts factory (excerpt from <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/examples/point-vs-line-improvement.md">point-vs-line-improvement.md</a>; values translated):</p>
+<p>An Expand record from a fictional parts factory (excerpt from <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/examples/point-vs-line-improvement.md">point-vs-line-improvement.md</a>; values translated):</p>
 <pre><code>decision:
   value: expand
   positive_delta_refs: [reuse_cost_decline, unsolicited_pull]
@@ -168,7 +168,7 @@
       <li><a href="https://github.com/value-continuity/value-continuity">Value Continuity, canonical (GitHub)</a></li>
       <li><a href="../../v1/">Archive</a></li>
     </ul>
-    <p>The specification (v2) is kept for reference in <code>specs/</code> on GitHub. Where the v2 explanation and the specification differ, the specification prevails.</p>
+    <p>The specification (v2) is kept for reference in <code>archive/v2/</code> on GitHub. Where the v2 explanation and the specification differ, the specification prevails.</p>
     <p>© 2026 VCDesign</p>
   </div>
 </footer>

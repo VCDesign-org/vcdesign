@@ -35,7 +35,7 @@
 <p class="eyebrow">Applications</p>
 <h1>Examples</h1>
 <p class="lead">Three examples of how declarations and decisions are recorded. All factories, organizations, people and figures are fictional.</p>
-<p class="source">This page is a summary. The full records and YAML are in <a href="https://github.com/VCDesign-org/vcdesign/tree/main/specs/examples/">specs/examples/</a> (written in Japanese).</p>
+<p class="source">This page is a summary. The full records and YAML are in <a href="https://github.com/VCDesign-org/vcdesign/tree/spec-v2/specs/examples/">specs/examples/</a> (written in Japanese).</p>
 
 <nav class="toc" aria-labelledby="toc-title">
   <h2 id="toc-title">On this page</h2>
@@ -47,7 +47,7 @@
 </nav>
 
 <h2 id="point-line">1. Point versus line improvement</h2>
-<p class="source">Keep, find, try / <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/examples/point-vs-line-improvement.md">point-vs-line-improvement.md</a></p>
+<p class="source">Keep, find, try / <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/examples/point-vs-line-improvement.md">point-vs-line-improvement.md</a></p>
 
 <h3>Situation</h3>
 <p>At Kitahara, a fictional parts factory, two improvements start at the same time. Improvement A automates daily reports with a spreadsheet macro. Improvement B collects equipment operating data on a small industrial PC to make stoppage causes visible. Three months later both are judged effective, and on average A (30 minutes a day) looks larger than B (20 minutes a day).</p>
@@ -72,7 +72,7 @@
 <p>B's Expand is recorded as a decision that updates the <code>blast_radius</code> declaration, before and after, without changing the chapter. The signals were not the only basis: switchover drills had shown that the widened scope could still be recovered. A is not a bad improvement. It is enough to decide in advance whether to keep it small or end it when the format next changes.</p>
 
 <h2 id="custody">2. Custody across handovers</h2>
-<p class="source">Keep, pass on / <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/examples/custody-handover.md">custody-handover.md</a> (<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/examples/custody-handover-case.yaml">machine-readable case</a>)</p>
+<p class="source">Keep, pass on / <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/examples/custody-handover.md">custody-handover.md</a> (<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/examples/custody-handover-case.yaml">machine-readable case</a>)</p>
 
 <h3>Situation</h3>
 <p>A company lets an LLM-based auto-responder handle first-line customer inquiries, running at night and on holidays with nobody watching. A person in the IT department closes the decision "refund and cancellation inquiries are never completed by the auto-responder; they are always escalated to a human" (Proceed). When the model is replaced, classification behaviour changes; when that person moves on, nobody knows the basis.</p>
@@ -93,7 +93,7 @@
 <p>Approval at a gate starts responsibility; it does not sustain it. Without a handover record, it cannot be verified across the handover that responsibility did not disappear (axiom A1).</p>
 
 <h2 id="factory">3. A factory AI agent</h2>
-<p class="source">Close, try, AI extension / <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/examples/factory-agent-safe-loop.md">factory-agent-safe-loop.md</a></p>
+<p class="source">Close, try, AI extension / <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/examples/factory-agent-safe-loop.md">factory-agent-safe-loop.md</a></p>
 
 <h3>Situation</h3>
 <p>A factory introduces an AI agent that interprets sensor data (temperature, vibration, current), detects anomalies, proposes equipment control actions and plans maintenance. A late decision causes physical damage and production loss; an unnecessary stop from a wrong decision also costs production.</p>
@@ -107,7 +107,7 @@
   <li><strong>Design the halt</strong> — the halt owner is a role always present on site. Physical safety interlocks work independently of the AI's halt</li>
   <li><strong>Do not add to the operators' load</strong> — if alerts increase, improve filtering rather than widening the AI's autonomy</li>
 </ul>
-<p>For the loops, see the <a href="../ai/">AI extension</a>; for the responsibility boundaries involved (B2, B3, B6, B9, B10, B15), see <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/catalog/boundaries/taxonomy.md">taxonomy.md</a>.</p>
+<p>For the loops, see the <a href="../ai/">AI extension</a>; for the responsibility boundaries involved (B2, B3, B6, B9, B10, B15), see <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/catalog/boundaries/taxonomy.md">taxonomy.md</a>.</p>
 </main>
 <footer class="site-footer">
   <div class="inner">
@@ -116,7 +116,7 @@
       <li><a href="https://github.com/value-continuity/value-continuity">Value Continuity, canonical (GitHub)</a></li>
       <li><a href="../../v1/">Archive</a></li>
     </ul>
-    <p>The specification (v2) is kept for reference in <code>specs/</code> on GitHub. Where the v2 explanation and the specification differ, the specification prevails.</p>
+    <p>The specification (v2) is kept for reference in <code>archive/v2/</code> on GitHub. Where the v2 explanation and the specification differ, the specification prevails.</p>
     <p>© 2026 VCDesign</p>
   </div>
 </footer>

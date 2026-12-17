@@ -1,6 +1,6 @@
 # vcdesign.org の反映手順
 
-vcdesign.org は、hiro-base.jp・akeruka と同じ Lightsail インスタンス（52.192.183.176）の nginx で、`site/` をそのまま静的に配信している。
+vcdesign.org は、Lightsail インスタンスの nginx で、`site/` をそのまま静的に配信している。
 ビルドはない。main の `site/` が変わると、GitHub Actions（`.github/workflows/deploy.yml`）が検査してから `scripts/deploy.sh` で反映する。
 
 ```text
@@ -15,7 +15,7 @@ main への push（site/ の変更） ─▶ GitHub Actions
 - `--link-dest` で前回分をハードリンクするため、送るのは変更分だけ
 - 直近 5 世代を残す。切り戻しは `ln -sfn releases/<前の日時> current` だけ
 - `site/` の隠しファイル（`.gitignore`、`.DS_Store`）は送らない。nginx も隠しファイルは配信しない
-- 反映は sudo 権限のない専用ユーザー `vcdesign` で行う。反映用の鍵が漏れても、書き換えられるのは vcdesign.org のファイルだけで、hiro-base.jp・akeruka・サーバーの設定には届かない
+- 反映は sudo 権限のない専用ユーザー `vcdesign` で行う。反映用の鍵が漏れても、書き換えられるのは vcdesign.org のファイルだけで、同じサーバーのほかのサイトやサーバーの設定には届かない
 
 以前はお名前.com のレンタルサーバーに手作業の rsync で上げていた（2026-12 に移行）。
 
@@ -23,7 +23,7 @@ main への push（site/ の変更） ─▶ GitHub Actions
 
 ## 1. サーバー側（初回のみ）
 
-前提：`vcdesign.org` と `www.vcdesign.org` の DNS（A レコード）が 52.192.183.176 を向いていること。向いていないと certbot が失敗する。
+前提：`vcdesign.org` と `www.vcdesign.org` の DNS（A レコード）が <SERVER_IP> を向いていること。向いていないと certbot が失敗する。
 nginx の設定と公開フォルダは、DNS が届く前に用意しておく。設定がないと、vcdesign.org へのアクセスに nginx の既定のサイトが応答する。
 
 ```bash
@@ -43,8 +43,8 @@ certbot（下）は `/etc/nginx/conf.d/vcdesign.conf` に HTTPS の設定を書�
 反映（3 か 5）のあと、DNS が届く前でも次で表示を確かめられる。
 
 ```bash
-curl -sI --resolve vcdesign.org:80:52.192.183.176 http://vcdesign.org/
-curl -sI --resolve vcdesign.org:80:52.192.183.176 http://vcdesign.org/en/
+curl -sI --resolve vcdesign.org:80:<SERVER_IP> http://vcdesign.org/
+curl -sI --resolve vcdesign.org:80:<SERVER_IP> http://vcdesign.org/en/
 ```
 
 DNS が届いたら HTTPS にする。
@@ -54,7 +54,7 @@ sudo certbot --nginx -d vcdesign.org -d www.vcdesign.org --non-interactive --agr
 ```
 
 `deploy/nginx/vcdesign.conf` は IP ごとに速度（10 件/秒、瞬間 40 件まで）と同時接続（20）を制限している。
-同じインスタンスの hiro-base.jp と akeruka を、vcdesign.org への大量のアクセスで巻き込まないためである。
+同じインスタンスのほかのサイトを、vcdesign.org への大量のアクセスで巻き込まないためである。
 超えたアクセスには 429 を返す。
 
 ## 2. 反映用の SSH 鍵（vcdesign ユーザー専用）
@@ -75,8 +75,8 @@ restrict ssh-ed25519 AAAA... deploy@vcdesign
 EOF
 
 # 手元で、つながることを確かめる（ホスト鍵も known_hosts 用に控える）
-ssh -i ~/.ssh/vcdesign-deploy vcdesign@52.192.183.176 'id; ls ~/www/vcdesign.org'
-ssh-keyscan -t ed25519 52.192.183.176
+ssh -i ~/.ssh/vcdesign-deploy vcdesign@<SERVER_IP> 'id; ls ~/www/vcdesign.org'
+ssh-keyscan -t ed25519 <SERVER_IP>
 ```
 
 不要になったら、vcdesign ユーザーの authorized_keys の該当行を消すだけで無効化できる。
@@ -87,7 +87,7 @@ Settings → Secrets and variables → Actions に登録する。
 
 | 種類 | 名前 | 値 |
 | --- | --- | --- |
-| Secret | `DEPLOY_HOST` | `52.192.183.176` |
+| Secret | `DEPLOY_HOST` | `<SERVER_IP>` |
 | Secret | `DEPLOY_USER` | `vcdesign` |
 | Secret | `DEPLOY_SSH_KEY` | `vcdesign-deploy`（専用の秘密鍵）の中身 |
 | Secret | `DEPLOY_KNOWN_HOSTS` | `ssh-keyscan` の出力（未登録なら毎回 keyscan するが、なりすましに弱い） |
@@ -101,9 +101,9 @@ Settings → Secrets and variables → Actions に登録する。
 1. CI が通っていることを確認する。手元でも同じ検査を実行できる。
 
    ```bash
-   yamllint -c .yamllint specs/**/*.yaml
-   python3 specs/schemas/tenure_check.py --self-test
-   python3 specs/schemas/tenure_check.py specs/examples
+   yamllint -c .yamllint archive/v2/specs
+   python3 archive/v2/specs/schemas/tenure_check.py --self-test
+   python3 archive/v2/specs/schemas/tenure_check.py archive/v2/specs/examples
    bash .github/scripts/validate_docs.sh     # サイトのリンク・日英の対応・v1 語彙の検査を含む
    ```
 
@@ -120,7 +120,7 @@ Settings → Secrets and variables → Actions に登録する。
 ## 5. 手元から反映する場合
 
 ```bash
-DEPLOY_HOST=52.192.183.176 DEPLOY_USER=vcdesign DEPLOY_PATH=/home/vcdesign/www/vcdesign.org \
+DEPLOY_HOST=<SERVER_IP> DEPLOY_USER=vcdesign DEPLOY_PATH=/home/vcdesign/www/vcdesign.org \
   DEPLOY_SSH_KEY=~/.ssh/vcdesign-deploy bash scripts/deploy.sh
 ```
 
@@ -145,7 +145,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://vcdesign.org/.gitignore      # 
 ## 切り戻し
 
 ```bash
-ssh -i ~/.ssh/vcdesign-deploy vcdesign@52.192.183.176
+ssh -i ~/.ssh/vcdesign-deploy vcdesign@<SERVER_IP>
 cd ~/www/vcdesign.org && ls releases/   # 世代を確認
 ln -sfn releases/<戻したい日時> current
 ```

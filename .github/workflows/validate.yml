@@ -1,21 +1,19 @@
-name: Validate Specs
+name: Validate
 
 on:
   push:
     paths:
-      - 'specs/**/*.yaml'
-      - 'specs/**/*.json'
+      - 'archive/v2/**'
       - 'README.md'
-      - 'specs/map.md'
+      - 'README.ja.md'
       - 'site/**'
       - '.github/scripts/**'
       - '.github/workflows/validate.yml'
   pull_request:
     paths:
-      - 'specs/**/*.yaml'
-      - 'specs/**/*.json'
+      - 'archive/v2/**'
       - 'README.md'
-      - 'specs/map.md'
+      - 'README.ja.md'
       - 'site/**'
       - '.github/scripts/**'
       - '.github/workflows/validate.yml'
@@ -28,10 +26,10 @@ jobs:
       - name: Validate YAML files
         run: |
           which yamllint || pip install yamllint
-          yamllint -c .yamllint specs/**/*.yaml
-      - name: Tenure check (responsibility blank risk)
+          yamllint -c .yamllint archive/v2/specs
+      - name: Tenure check on the v2 examples (responsibility blank risk)
         run: |
-          python3 specs/schemas/tenure_check.py --self-test
-          python3 specs/schemas/tenure_check.py specs/examples
+          python3 archive/v2/specs/schemas/tenure_check.py --self-test
+          python3 archive/v2/specs/schemas/tenure_check.py archive/v2/specs/examples
       - name: Validate docs and legacy notices
         run: bash .github/scripts/validate_docs.sh

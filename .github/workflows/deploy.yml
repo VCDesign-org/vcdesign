@@ -24,7 +24,7 @@ jobs:
       - name: Validate
         run: |
           which yamllint || pip install yamllint
-          yamllint -c .yamllint specs/**/*.yaml
+          yamllint -c .yamllint archive/v2/specs
           bash .github/scripts/validate_docs.sh
 
       - name: Check deploy settings

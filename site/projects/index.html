@@ -36,47 +36,47 @@
 <p class="lead">VCDesign の周りにある実践や道具です。それぞれの規範は各リポジトリにあり、VCDesign の仕様ではありません。</p>
 
 <div class="note">
-  <p>状態の表示：<strong>v2 と整合</strong>は v2 の語彙と矛盾しないもの、<strong>v1 の語彙</strong>は v1 の語彙で書かれたままのものです。v1 の語彙の読み替えは<a href="../v2/migration/">移行表</a>を参照してください。</p>
+  <p>各カードの見出しの下に、そのプロジェクトが <a href="../">5つの設計原則</a> のどこを具体化しているかを書いています。<strong>v1 の語彙</strong>とあるものは、本文が過去の語彙で書かれたままです。読み替えは<a href="../v2/migration/">移行表</a>を参照してください。</p>
 </div>
 
 <ul class="cards">
   <li class="card" id="vc-ad">
     <h2><a href="https://github.com/VCDesign-org/architecture-yaml-protocols">VC-AD</a></h2>
-    <p><span class="status">独立したプロジェクト</span></p>
+    <p><span class="status ok">原則4：AIへ渡す</span></p>
     <p>Value-Continuous AI Development。AI による開発で、判断・契約・接続・適用範囲を YAML としてリポジトリに置き、AI に渡すための開発プロトコル。</p>
     <p><a href="https://github.com/VCDesign-org/architecture-yaml-protocols">architecture-yaml-protocols</a></p>
   </li>
   <li class="card">
     <h2><a href="../tddd/">TDDD</a></h2>
-    <p><span class="status">独立した実践</span></p>
+    <p><span class="status">原則の手前：戻せる場所の回し方</span></p>
     <p>TODO Driven Development。戻せるものを速く回しながら、コードではなく判断を残すための開発ループ。年ごとに手順を見直す。</p>
     <p><a href="https://github.com/VCDesign-org/tddd-playbook">tddd-playbook</a></p>
   </li>
   <li class="card">
     <h2><a href="../value-review/">Value Review</a></h2>
-    <p><span class="status warn">v1 の語彙</span></p>
+    <p><span class="status">原則の手前：何が価値かを決める</span> <span class="status warn">v1 の語彙</span></p>
     <p>実装の前に、どの価値をどの境界の内側で守るかを決めるレビューシート（L1〜L4）。v2 では、判断ゲートと正本の Review Output が同じ役割を担います。</p>
     <p><a href="https://github.com/VCDesign-org/vcdesign-value-review">vcdesign-value-review</a></p>
   </li>
   <li class="card">
     <h2><a href="../vms/">VMS</a> / <a href="../vms/marketing/">VMS Marketing</a></h2>
-    <p><span class="status warn">v1 の語彙</span></p>
+    <p><span class="status">5原則を経営とマーケティングに当てる</span> <span class="status warn">v1 の語彙</span></p>
     <p>経営やマーケティングの悩みを、ループ・境界・判断に翻訳して、責任と価値の継続を設計する運用プロトコル。</p>
     <p><a href="https://github.com/VCDesign-org/vms">vms</a> · <a href="https://github.com/VCDesign-org/vms-marketing">vms-marketing</a></p>
   </li>
   <li class="card">
     <h2><a href="../re-derivation-layer/">Re-derivation Layer</a></h2>
-    <p><span class="status ok">v2 と整合</span></p>
+    <p><span class="status ok">原則3：後から辿り、目的に戻す</span></p>
     <p>ロボットや設備の動作を、後から責任と業務上の意味として説明できるようにする層（物理 AI と OT の境界）。v2 の「伝える」の一つとして用語集にも位置づけられています。</p>
   </li>
   <li class="card">
     <h2><a href="https://github.com/VCDesign-org/continuity-claim-protocol">Continuity Claim Protocol</a></h2>
-    <p><span class="status ok">v2 と整合</span></p>
+    <p><span class="status ok">原則4：組織をまたいで渡す</span></p>
     <p>別の組織やエージェントをまたいで越境するとき、識別・境界・権限・署名を先に宣言するためのプロトコル。境界パターンの <code>external_crossing</code> が参照しています。</p>
   </li>
   <li class="card">
     <h2><a href="https://idk-lamp.org/ja/">idk-lamp.org</a></h2>
-    <p><span class="status ok">v2 と整合</span></p>
+    <p><span class="status ok">原則1：分からなければ止める</span></p>
     <p>AI に「分からない」ランプを持たせる、日常の場面からの入口。境界の判定で、判定できないときは unknown として止めて上げる、という考え方を身近な話で説明しています。</p>
   </li>
 </ul>
@@ -88,7 +88,7 @@
       <li><a href="https://github.com/value-continuity/value-continuity">Value Continuity 正本（GitHub）</a></li>
       <li><a href="../v1/">過去の資料</a></li>
     </ul>
-    <p>仕様（v2）は GitHub の <code>specs/</code> に参考として残しています。v2 の解説と仕様が食い違う場合は、仕様が優先します。</p>
+    <p>仕様（v2）は GitHub の <code>archive/v2/</code> に参考として残しています。v2 の解説と仕様が食い違う場合は、仕様が優先します。</p>
     <p>© 2026 VCDesign</p>
   </div>
 </footer>

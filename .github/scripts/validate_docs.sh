@@ -105,29 +105,23 @@ PY
   fi
 }
 
-# README leads with the five design principles; the v2 specification is
-# described under a reference section.
+# README leads with the five design principles and points to the lineage
+# page; the v2 specification is kept under archive/v2/ for reference.
 check_contains README.md "Five design principles" \
   "Five design principles not found in README.md"
 check_contains README.ja.md "5つの設計原則" \
   "5つの設計原則 not found in README.ja.md"
-check_contains README.md "Reference: the specification \\(v2\\)" \
-  "Reference section not found in README.md"
-check_contains README.md "core/core.yaml" \
-  "core/core.yaml not referenced in README.md"
-check_contains README.md "core/policies.yaml" \
-  "core/policies.yaml not referenced in README.md"
-check_contains README.md "core/metrics.yaml" \
-  "core/metrics.yaml not referenced in README.md"
+for readme in README.md README.ja.md; do
+  check_contains "$readme" "archive/v2/" "archive/v2/ not referenced in $readme"
+  check_contains "$readme" "lineage/" "Lineage page not referenced in $readme"
+done
 
-check_contains specs/map.md "Authority Declaration" \
-  "Authority Declaration not found in specs/map.md"
-check_contains specs/map.md "core/core.yaml" \
-  "core/core.yaml not referenced in specs/map.md"
-check_contains specs/map.md "core/policies.yaml" \
-  "core/policies.yaml not referenced in specs/map.md"
-check_contains specs/map.md "core/metrics.yaml" \
-  "core/metrics.yaml not referenced in specs/map.md"
+check_contains archive/v2/specs/map.md "core/core.yaml" \
+  "core/core.yaml not referenced in archive/v2/specs/map.md"
+check_contains archive/v2/specs/map.md "core/policies.yaml" \
+  "core/policies.yaml not referenced in archive/v2/specs/map.md"
+check_contains archive/v2/specs/map.md "core/metrics.yaml" \
+  "core/metrics.yaml not referenced in archive/v2/specs/map.md"
 
 # Site layout: Japanese at the root (site/index.html), English under site/en/.
 # site/ja/ holds redirect pages for the previous layout only.

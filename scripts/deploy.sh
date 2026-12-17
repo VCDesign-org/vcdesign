@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# site/ を Lightsail に rsync で転送し、シンボリックリンクの切り替えで公開する（hiro-base と同じ方式）。
+# site/ を Lightsail に rsync で転送し、シンボリックリンクの切り替えで公開する。
 #
 #   <DEPLOY_PATH>/releases/<日時>/   … 転送先（前回分を --link-dest にして差分だけ送る）
 #   <DEPLOY_PATH>/current -> releases/<日時>   … nginx の root はここを向ける
 #
 # 必要な環境変数:
-#   DEPLOY_HOST  例: 52.192.183.176
+#   DEPLOY_HOST  例: <SERVER_IP>
 #   DEPLOY_USER  例: vcdesign（sudo 権限のない反映専用ユーザー。ec2-user は使わない）
 #   DEPLOY_PATH  例: /home/vcdesign/www/vcdesign.org
 # 任意:
