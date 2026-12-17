@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Japanese (root) -->
   <url><loc>https://vcdesign.org/</loc></url>
+  <url><loc>https://vcdesign.org/lineage/</loc></url>
   <url><loc>https://vcdesign.org/value-continuity/</loc></url>
   <url><loc>https://vcdesign.org/v2/core/</loc></url>
   <url><loc>https://vcdesign.org/v2/decision/</loc></url>
@@ -18,6 +19,7 @@
 
   <!-- English -->
   <url><loc>https://vcdesign.org/en/</loc></url>
+  <url><loc>https://vcdesign.org/en/lineage/</loc></url>
   <url><loc>https://vcdesign.org/en/value-continuity/</loc></url>
   <url><loc>https://vcdesign.org/en/v2/core/</loc></url>
   <url><loc>https://vcdesign.org/en/v2/decision/</loc></url>
