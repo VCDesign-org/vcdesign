@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineage — how VCDesign became principles | VCDesign</title>
-<meta name="description" content="From twenty years in places that cannot stop or fail, through a specification, back to five design principles: the lineage of VCDesign and the design thinking that did not change.">
+<meta name="description" content="From twenty years in places that cannot stop, through the discovery of value continuity, a specification and designing the time of use, to five design principles: what VCDesign discovered, let go of, and kept.">
 <link rel="canonical" href="https://vcdesign.org/en/lineage/">
 <link rel="alternate" hreflang="ja" href="https://vcdesign.org/lineage/">
 <link rel="alternate" hreflang="en" href="https://vcdesign.org/en/lineage/">
@@ -21,43 +21,78 @@
 <main id="main">
 <p class="eyebrow">Origins</p>
 <h1>Lineage — how VCDesign became principles</h1>
-<p class="lead">VCDesign is a set of design principles that reorganizes about twenty years of designing and maintaining systems in places that cannot stop and cannot afford to fail, for an age in which AI acts on its own.</p>
-<p>Along the way, the design thinking was once defined as a YAML specification. Then, as autonomous AI came into view and anyone could picture a state in which "everything is always being optimized", it returned to design principles for people. This page shows that change, and the design thinking that did not change.</p>
+<p class="lead">VCDesign is a set of design principles that reorganizes about twenty years of system design in places that cannot stop and cannot afford to fail, under a new premise: autonomous AI.</p>
+<p>It was conceived in December 2025 and published as a specification in January 2026. As AI advanced, the design thinking was reconsidered, arriving at today's five principles. This page shows what was discovered along the way, what was let go, and what remained.</p>
 
+<h2 id="origin">1. Origin — twenty years where nothing can stop</h2>
+<p>Stopping costs money. Failing cannot be undone. In places like that, systems were planned, built, connected and maintained.</p>
+<p>The flow of work was mapped through the 4Ms (man, machine, material, method), and each action written in a form that can be verified. For server uptime monitoring, for example, these are the four stages:</p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th scope="col">When</th><th scope="col">Stage</th><th scope="col">What it was</th></tr></thead>
+  <thead><tr><th scope="col">Design requirement</th><th scope="col">Server monitoring example</th></tr></thead>
   <tbody>
-    <tr><td>~20 years</td><td>Design and maintenance where nothing can stop</td><td>Breaking work down, verifiability, responsibility boundaries, execution by the people on site, continued operation</td></tr>
-    <tr><td>Dec 2025</td><td>Reorganized on the premise that everything is always optimized</td><td>Facing systems that always optimize: what to protect, and where to stop</td></tr>
-    <tr><td>2026</td><td>Specification</td><td>Judgment, responsibility, boundaries and value continuity defined in YAML and published</td></tr>
-    <tr><td>Now</td><td>Back to five design principles</td><td>From a specification for having AI design, to principles for people taking on design</td></tr>
+    <tr><td>1. The inspection point is clear</td><td>The servers and items to monitor are defined</td></tr>
+    <tr><td>2. It can be inspected</td><td>The server's state can be obtained</td></tr>
+    <tr><td>3. You can tell whether it was inspected</td><td>When monitoring ran, and its result, can be checked</td></tr>
+    <tr><td>4. If it was not, it is followed up</td><td>A notification goes out even when monitoring itself stops</td></tr>
   </tbody>
 </table>
 </div>
+<p><strong>These four stages are the test items.</strong> The design description and the verification description are the same.</p>
+<p>A server with no fault is not the same as a fault nobody could check for. At design time, define not only the action but also what happens when the action does not run. This holds whether the target is equipment, a business system or AI. The method was born as a shared language for asking users about requirements, built in the vocabulary of the people on site from the start.</p>
+<p>Working this way, the same decisions kept returning:</p>
+<ul>
+  <li>where settling a result takes a person's judgment, deliberately stop automation, even when it is technically possible;</li>
+  <li>do not hide what cannot be done as a defect; declare it first as a boundary;</li>
+  <li>make handovers explicit and hand over in a form the other side can take; what it cannot take is not counted as handed over;</li>
+  <li>leave judgments and state so they can be traced later;</li>
+  <li>in a team short on experience, decide first what to take on and what to hand out.</li>
+</ul>
+<p>What ran through all of these, though, had not yet been put into words.</p>
 
-<nav class="toc" aria-labelledby="toc-title">
-  <h2 id="toc-title">On this page</h2>
-  <ol>
-    <li><a href="#field">Twenty years where nothing can stop</a></li>
-    <li><a href="#question">The question autonomous AI raised</a></li>
-    <li><a href="#spec">Turning the thinking into a specification</a></li>
-    <li><a href="#principles">From specification to principles</a></li>
-    <li><a href="#dates">Publication record</a></li>
-  </ol>
-</nav>
+<h2 id="discovery">2. Discovery — not effect, but the continuity of value (December 2025)</h2>
+<p>Ask what matters in system development, and the first answer is the effect. Yet looking back at the work that still survives, it had not chased only the effect expected at the start.</p>
+<p>What it had in common was producing the effect early, keeping it, changing with circumstances, and staying in use. That was value, and its <strong>continuity</strong>.</p>
+<p>There were design theories that dealt with value, but none found that put the continuity of value after something is built at the centre. So this design thinking was named Value Continuity Design: VCDesign.</p>
 
-<h2 id="field">1. Twenty years where nothing can stop</h2>
-<p>Stopping costs money. Failing cannot be undone. In places like that, systems were built, connected and maintained.</p>
-<p>The prototype is a method: map the flow of work through the 4Ms (man, machine, material, method), and write each PDCA step in four stages.</p>
-<ol>
-  <li>the inspection point is clear,</li>
-  <li>it can be inspected,</li>
-  <li>you can tell whether it was inspected,</li>
-  <li>if it was not, it is followed up.</li>
-</ol>
-<p><strong>These four stages are the test items.</strong> The design description and the verification description are the same, and the shape does not change whether the target is a system, equipment or AI.</p>
-<p>Working this way over the years left the following design thinking. The right-hand column shows which of today's five design principles each one led to.</p>
+<h2 id="spec">3. Specification — a design method for the AI era (from January 2026)</h2>
+<p>AI at the time could write individual pieces of code, but could not make a whole system hold together. People designing the whole, AI implementing a decided scope: with that division assumed, design had to be written in a form AI could read.</p>
+<p>So judgment, responsibility, boundaries and value continuity were defined as a YAML specification, published in January 2026. People worked out the design with conversational AI, turned the specification into TODOs, and left implementation to code-generating AI. How people work went into <a href="../tddd/">TDDD</a>, how AI works into <a href="../v1/vc-ad/">VC-AD</a>: the old experience of deciding what an inexperienced team takes on and what it hands out, rebuilt with AI as the counterpart.</p>
+<p>At the root of the specification was one question:</p>
+<p><strong>When the first response to a major accident came too late, were the people at fault? Or was it a design that allowed only that first response?</strong></p>
+<p>It does not place responsibility on human judgment alone; it also turns the question to the design that produced that judgment. Thinking about systems in which AI acts on its own, this question cannot be avoided. The specification assumed a state in which everything is always being optimized, and was revised as v1 and v2.</p>
+
+<h2 id="time">4. Turn — designing the time of use (2026)</h2>
+<p>While rewriting the specification, the biggest discovery was bringing time into design.</p>
+<p>Systems used to be things you fixed in place, and the time spent building them was treated separately from the time they were used. If AI can keep developing, a system can keep changing while it is used. Taking that change as given, you design where value is produced, when judgments are made, and who takes them on. Not only the finished system, but <strong>the time it is used</strong> becomes the object of design.</p>
+<p>Loops that look at the gap and correct, separated time scales, responsibility metrics, ways to connect several loops: many concepts came out of this period. Some were organized well; some went in the wrong direction. The shape of an autonomous world was not yet visible, and much of it was worked out by imagining.</p>
+
+<h2 id="now">5. Now — from specification to five principles (December 2026)</h2>
+<p>A year later, as autonomous AI came into view, a state in which everything is always being optimized became something anyone could picture. Three things were settled.</p>
+<h3>Autonomy did not wait for governance</h3>
+<p>In December 2026, OpenAI announced <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> together with Persistent Mode, in which AI keeps working on its own for hours. AI that keeps working autonomously became real.</p>
+<p>The expectation was that governance would be in place first and autonomy would follow. Autonomy came first. Society does not wait for risk to disappear; it moves forward accepting risk. That is exactly why principles that stop the spread of losses are still needed.</p>
+<h3>The thinking and the principles were separated</h3>
+<p>What value is, and how to keep the ability to create the next value, belongs to <a href="../value-continuity/">Value Continuity</a>. Where to stop, on what conditions to proceed, and who keeps holding the responsibility to protect that value, belongs to VCDesign. The separation began in the autumn and was made clear in December. With it, what had been spread across several loops and a complex specification came together as five.</p>
+<h3>How to build was left to AI; how to take it on was kept</h3>
+<p>Now that AI can take on design and implementation, there is less need for VCDesign to prescribe concrete design methods. What matters more are the principles by which people take that design on. So the specification was let go, and VCDesign returned to <a href="../">five design principles</a>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Specification (to 2026)</th><th scope="col">Five design principles (now)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Role</th><td>Prescribe how design proceeds</td><td>State the conditions for accepting a design</td></tr>
+    <tr><th scope="row">Form</th><td>A YAML specification</td><td>Principles people can read and understand</td></tr>
+    <tr><th scope="row">Main question</th><td>How do we build it?</td><td>Can we take it on?</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The specification was not let go because it failed. The builders' capabilities changed, and with them the role VCDesign has to play.</p>
+<p>When designing business systems, and now when designing systems in which AI acts, the question has not changed.</p>
+<p><strong>Who takes it on? And can the one who takes it on keep it going?</strong></p>
+<p>What changed is the builders' capability. Because the builders changed, the principles for the side that takes it on were kept.</p>
+
+<h2 id="reference">Reference</h2>
+<h3 id="mapping">Experience on site and the five principles</h3>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">Experience on site</th><th scope="col">Design thinking it left</th><th scope="col">Today's design principle</th></tr></thead>
@@ -72,41 +107,9 @@
   </tbody>
 </table>
 </div>
-<p>The fifth principle is also how responsibility is handled when the fourth, the handover, does not hold.</p>
-<p>The division of work in an inexperienced team (what to do ourselves, what to hand out) became <a href="../v1/vc-ad/">VC-AD</a> (how AI works) and <a href="../tddd/">TDDD</a> (how people work), with AI as the new counterpart. Tracing judgments and state afterwards leads to the <a href="../re-derivation-layer/">Re-derivation Layer</a>.</p>
-<p>Looking back, what the work that still survives had in common was not the effect expected at the start. It was producing the effect early, keeping it, changing with circumstances, and staying in use. That was value, and its <strong>continuity</strong>. There were design theories that dealt with value, but none found that put the continuity of value after something is built at the centre. That is where the name Value Continuity Design comes from.</p>
+<p>The fifth principle is also how responsibility is handled when the fourth, the handover, does not hold. Tracing judgments and state afterwards also leads to the <a href="../re-derivation-layer/">Re-derivation Layer</a>.</p>
 
-<h2 id="question">2. The question autonomous AI raised</h2>
-<p>While planning a system in which AI acts on its own, this question came up:</p>
-<p><strong>When the first response to a major accident came too late, were the people at fault? Or was it a design that allowed only that first response?</strong></p>
-<p>It does not place responsibility on human judgment alone; it also turns the question to the design that produced that judgment. The question did not come straight out of the experience; it was asked in light of it.</p>
-
-<h2 id="spec">3. Turning the thinking into a specification</h2>
-<p>In December 2025, on the premise that everything is always being optimized, the design thinking was reorganized. At the time that state was still an imagined premise, and how to handle it had to be written out as a specification. In January 2026 it was published as a repository, defining judgment, responsibility, boundaries and value continuity as a YAML specification, later revised as v1 and v2.</p>
-<p>The biggest discovery of this period was bringing time into design. Systems used to be things you fixed in place, and the time spent building them was treated separately from the time they were used. If AI can keep developing, a system can keep changing while it is used. Taking that change as given, you design where judgments are made and who takes them on: designing not only the system but the time it is used. The principle "feed the pool back into the purpose, on a cycle you set" grows from this.</p>
-
-<h2 id="principles">4. From specification to principles</h2>
-<p>A year later, as autonomous AI came into view, a state in which everything is always being optimized became something anyone could picture.</p>
-<p>But things moved in a different order than expected. Autonomy did not wait for governance to be in place; it came first. Society does not wait for risk to disappear; it moves forward accepting risk. That is exactly why principles that stop the spread of losses are still needed.</p>
-<p>Now that AI can take on design and implementation, there is less need for VCDesign to prescribe concrete design methods. What matters more are the principles by which people take that design on. So the specification was let go, and VCDesign returned to five design principles.</p>
-<p>It could be brought down to five because the thinking and the principles were separated. What value is, and how to keep the ability to create the next value, belongs to <a href="../value-continuity/">Value Continuity</a>. Where to stop, on what conditions to proceed, and who keeps holding the responsibility in order to protect that value, belongs to VCDesign. Separating the roles let what had been spread across several loops and a complex specification come together as five.</p>
-<div class="table-wrap">
-<table>
-  <thead><tr><th scope="col"></th><th scope="col">Specification (to 2026)</th><th scope="col">Five design principles (now)</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Role</th><td>Prescribe how design proceeds</td><td>State the conditions for accepting a design</td></tr>
-    <tr><th scope="row">Form</th><td>A YAML specification</td><td>Principles people can read and understand</td></tr>
-    <tr><th scope="row">Main question</th><td>How do we build it?</td><td>Can we take it on?</td></tr>
-  </tbody>
-</table>
-</div>
-<p>The specification was not let go because it failed. The builders' capabilities changed, and with them the role VCDesign has to play. The specification is kept for reference.</p>
-
-<p>When designing business systems, and now when designing systems in which AI acts, the question has not changed.</p>
-<p><strong>Who takes it on? And can the one who takes it on keep it going?</strong></p>
-<p>What changed is the builders' capability. Because the builders changed, the principles for the side that takes it on were kept.</p>
-
-<h2 id="dates">5. Publication record</h2>
+<h3 id="dates">Publication record</h3>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">Project</th><th scope="col">Repository</th><th scope="col">First commit</th></tr></thead>
@@ -115,7 +118,7 @@
   </tbody>
 </table>
 </div>
-<p>Publication dates are taken from the first commit visible in each repository. Content, names and specifications may change; these dates and the original concern are not overwritten.</p>
+<p>Publication dates are taken from the first commit visible in the repository. Content, names and specifications may change; this date and the original concern are not overwritten.</p>
 <p>Earlier specifications remain in <a href="../v2/">the specification explained (v2)</a> and <a href="../v1/">earlier materials (v1 and before)</a>.</p>
 <p><a href="../">Back to top</a></p>
 </main>
