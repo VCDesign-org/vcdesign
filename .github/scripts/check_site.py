@@ -6,9 +6,11 @@
    this repository on GitHub (blob/main/..., tree/main/...) point to an
    existing file or directory with the matching route.
 2. Language parity: Japanese pages live at the root and English pages under
-   en/, with the same structure. site/ja/ holds redirect pages only.
-3. v1 vocabulary: v1 decision words are used only in the archive, the
-   migration page, and the related-project pages kept with a v1 notice.
+   en/, with the same structure.
+3. v1 vocabulary: v1 decision words are used only in the archive (v1/), the
+   v2 migration page, and the related-project pages kept with a v1 notice.
+4. No redirect pages, and every page is reachable by following links from
+   the top pages (site/index.html, site/en/index.html).
 
 Standard library only. Run from the repository root:
     python3 .github/scripts/check_site.py
@@ -23,7 +25,7 @@ from urllib.parse import unquote, urlsplit
 SITE = Path("site")
 
 # Pages allowed to use v1 vocabulary (paths relative to site/, both languages).
-V1_ALLOWED = ("legacy/", "migration/", "value-review/", "vms/")
+V1_ALLOWED = ("v1/", "v2/migration/", "value-review/", "vms/")
 V1_TERMS = [
     r"DeferToPool",
     r"small_go",
@@ -148,15 +150,15 @@ def main():
                     errors.append(f"{page}: redirect target missing {m.group(1)}")
 
     # 2. language parity (ja at root, en under en/)
-    ja = {p.relative_to(SITE) for p in parsed if p.parts[1] not in ("en", "ja")}
+    ja = {p.relative_to(SITE) for p in parsed if p.parts[1] != "en"}
     en = {p.relative_to(SITE / "en") for p in parsed if p.parts[1] == "en"}
     for rel in sorted(ja - en):
         errors.append(f"site/{rel}: no English counterpart at site/en/{rel}")
     for rel in sorted(en - ja):
         errors.append(f"site/en/{rel}: no Japanese counterpart at site/{rel}")
     for p, c in parsed.items():
-        if p.parts[1] == "ja" and c.refresh is None:
-            errors.append(f"{p}: pages under site/ja/ must be redirects")
+        if c.refresh is not None:
+            errors.append(f"{p}: redirect pages are not used; link to the page from the site instead")
 
     # 3. v1 vocabulary
     pattern = re.compile("|".join(V1_TERMS))
@@ -164,11 +166,26 @@ def main():
         rel = str(p.relative_to(SITE))
         if rel.startswith("en/"):
             rel = rel[3:]
-        if rel.startswith("ja/") or rel.startswith(V1_ALLOWED) or c.refresh is not None:
+        if rel.startswith(V1_ALLOWED):
             continue
         text = " ".join(c.text)
         for m in pattern.finditer(text):
-            errors.append(f"{p}: v1 vocabulary '{m.group(0)}' outside legacy/migration")
+            errors.append(f"{p}: v1 vocabulary '{m.group(0)}' outside v1/ and v2/migration/")
+
+    # 4. reachability from the top pages
+    seen = set()
+    stack = [Path("site/index.html"), Path("site/en/index.html")]
+    while stack:
+        page = stack.pop()
+        if page in seen or page not in parsed:
+            continue
+        seen.add(page)
+        for url in parsed[page].links:
+            target, _ = resolve(page, url)
+            if target is not None:
+                stack.append(norm(target))
+    for p in sorted(set(parsed) - seen):
+        errors.append(f"{p}: not reachable from the top pages")
 
     if errors:
         print("Site check failed:")
