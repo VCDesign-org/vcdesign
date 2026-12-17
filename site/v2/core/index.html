@@ -35,7 +35,7 @@
 <p class="eyebrow">VCDesign の芯</p>
 <h1>芯の6つ</h1>
 <p class="lead">Value Continuity を判断と責任の面から実装するために、VCDesign が定めるのは Δ・責任・境界・判断・宣言・指標の6つです。</p>
-<p class="source">仕様（v2）：<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/core.yaml">core.yaml</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/policies.yaml">policies.yaml</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/metrics.yaml">metrics.yaml</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/axioms.yaml">axioms.yaml</a>。読解補助：<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/implementation.md">implementation.md</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/glossary.md">glossary.md</a>。</p>
+<p class="source">仕様（v2）：<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/core.yaml">core.yaml</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/policies.yaml">policies.yaml</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/metrics.yaml">metrics.yaml</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/axioms.yaml">axioms.yaml</a>。読解補助：<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/implementation.md">implementation.md</a>、<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/glossary.md">glossary.md</a>。</p>
 
 <nav class="toc" aria-labelledby="toc-title">
   <h2 id="toc-title">このページの内容</h2>
@@ -149,7 +149,7 @@
 <p>自律化が進むほど人はループの外に出るので、継続保有の必要は減らずに増えます。また、責任を保有する力には限りがあります。一人に持たせすぎると、その人が持つすべての判断が劣化します（公理 A5）。</p>
 
 <h2 id="boundary">5. 境界</h2>
-<p>境界は、越境を検査し、損失を止め、根拠を通し、上流の結論を確かめ直す点です（<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/patterns/boundary-pattern.yaml">boundary-pattern.yaml</a>）。</p>
+<p>境界は、越境を検査し、損失を止め、根拠を通し、上流の結論を確かめ直す点です（<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/patterns/boundary-pattern.yaml">boundary-pattern.yaml</a>）。</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">働き</th><th scope="col">対象</th><th scope="col">既定</th></tr></thead>
@@ -197,7 +197,7 @@
 
 <h3>「境界」という語の使い分け</h3>
 <ul>
-  <li><strong>責任境界（B1〜B17）</strong> — 責任を明示しなければならない点の型（<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/catalog/boundaries/taxonomy.md">taxonomy.md</a>）</li>
+  <li><strong>責任境界（B1〜B17）</strong> — 責任を明示しなければならない点の型（<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/catalog/boundaries/taxonomy.md">taxonomy.md</a>）</li>
   <li><strong>境界の構造</strong> — 責任境界を実装する形。上の guard、tenure、containment、basis_flow、revalidation</li>
   <li><strong>障害区画</strong>（failure domain） — 失敗を外へ伝播させない区画。責任境界と一致するとは限らない</li>
   <li><strong>連続と離散の境界</strong> — AI の推論が現実の実行と出会う点（<a href="../ai/">AI 拡張</a>）</li>
@@ -207,7 +207,7 @@
 <p>Δ を受けて、人間が Proceed / Expand / Limit / Reframe / Defer / Retire の6語のいずれかで閉じます。ほかの語彙は使いません。すべての判断は一つの判断ゲートを通ります。Expand と Limit は宣言の更新として記録します。詳しくは<a href="../decision/">判断</a>のページへ。</p>
 
 <h2 id="declaration">7. 宣言</h2>
-<p>案件ごとに、開始時に次を宣言します（フィールドの定義は <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/schema_case.yaml">schema_case.yaml</a>）。</p>
+<p>案件ごとに、開始時に次を宣言します（フィールドの定義は <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/schema_case.yaml">schema_case.yaml</a>）。</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">面</th><th scope="col">宣言</th><th scope="col">意味</th></tr></thead>
@@ -228,7 +228,7 @@
 </div>
 
 <h2 id="metrics">8. 指標</h2>
-<p>指標は Δ の観測装置であり、判断の入力です。判断を置き換えません。芯の指標は Value Continuity の5原則の順に並びます（<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/metrics.yaml">metrics.yaml</a>）。</p>
+<p>指標は Δ の観測装置であり、判断の入力です。判断を置き換えません。芯の指標は Value Continuity の5原則の順に並びます（<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/metrics.yaml">metrics.yaml</a>）。</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">原則</th><th scope="col">指標</th><th scope="col">捉えるもの</th></tr></thead>
@@ -256,7 +256,7 @@
 <p>Positive Δ を捉える指標は、停止や blocking を引き起こしません。最大でも warning です。</p>
 
 <h2 id="implementation">9. 5原則ごとの実装</h2>
-<p>Value Continuity の5原則を、VCDesign がどの仕組みで実装しているかの対応です（<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/implementation.md">implementation.md</a> §2 より）。</p>
+<p>Value Continuity の5原則を、VCDesign がどの仕組みで実装しているかの対応です（<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/implementation.md">implementation.md</a> §2 より）。</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">原則</th><th scope="col">VCDesign の仕組み</th><th scope="col">指標</th></tr></thead>
@@ -286,7 +286,7 @@
 <p>外から来る極端な事象は消せません。扱うのは、それが内部でどこまで広がるかです。</p>
 
 <h2 id="axioms">10. 公理 A1〜A5</h2>
-<p>公理は適合判定の起点です。いずれかに反する実装は、ほかの仕様を満たしていても適合しません（<a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/core/axioms.yaml">axioms.yaml</a>）。</p>
+<p>公理は適合判定の起点です。いずれかに反する実装は、ほかの仕様を満たしていても適合しません（<a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/core/axioms.yaml">axioms.yaml</a>）。</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th scope="col">公理</th><th scope="col">内容</th></tr></thead>
@@ -300,7 +300,7 @@
 </table>
 </div>
 <p>公理が衝突して見えるときの優先順位は A2 &gt; A3 &gt; A1 &gt; A4 &gt; A5 です。衝突は supervisor か final_decider が解き、どちらかを黙って上書きしません。</p>
-<p class="source">公理の原文は英語です。上の表は要約で、判定には原文を使います。適合チェックの一覧は <a href="https://github.com/VCDesign-org/vcdesign/blob/main/specs/validation/conformance.md">conformance.md</a> にあります。</p>
+<p class="source">公理の原文は英語です。上の表は要約で、判定には原文を使います。適合チェックの一覧は <a href="https://github.com/VCDesign-org/vcdesign/blob/spec-v2/specs/validation/conformance.md">conformance.md</a> にあります。</p>
 </main>
 <footer class="site-footer">
   <div class="inner">
@@ -309,7 +309,7 @@
       <li><a href="https://github.com/value-continuity/value-continuity">Value Continuity 正本（GitHub）</a></li>
       <li><a href="../../v1/">過去の資料</a></li>
     </ul>
-    <p>仕様（v2）は GitHub の <code>specs/</code> に参考として残しています。v2 の解説と仕様が食い違う場合は、仕様が優先します。</p>
+    <p>仕様（v2）は GitHub の <code>archive/v2/</code> に参考として残しています。v2 の解説と仕様が食い違う場合は、仕様が優先します。</p>
     <p>© 2026 VCDesign</p>
   </div>
 </footer>

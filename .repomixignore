@@ -1,33 +1,20 @@
 # Repomix exclusion rules for VCDesign
-# Goal: produce a single file that conveys VCDesign completely to an AI reader.
-# Authority lives in specs/. Everything else is tooling, site, or academic supplements.
+# Goal: produce a single file that conveys VCDesign to an AI reader.
+# VCDesign is the five design principles; their text lives in the READMEs and
+# the site's top, lineage and Value Continuity pages. The v2 specification
+# in archive/v2/ is reference material and is left out.
 
 # --- Exclude everything by default ---
 *
 
-# --- Include the root entry point ---
+# --- Include the entry points ---
 !README.md
+!README.ja.md
 
-# --- Include all of specs/ ---
-!specs/
-!specs/**
-
-# --- Suppress noise inside specs/ ---
-specs/.DS_Store
-specs/**/.DS_Store
-
-# README files: exclude most (boilerplate navigation), keep meaningful ones
-specs/**/README.md
-specs/**/README.ja.md
-!specs/README.md
-!specs/chapters/README.md
-
-# schemas/: JSON Schema is tooling, not explanatory for AI readers
-specs/schemas/**
-
-# docs/: academic formal interpretations (category theory, monad, etc.)
-# Too specialist for typical AI usage; kept out to reduce noise
-docs/**
-
-# site/: HTML, CSS, images, PDFs — not useful as text context
-site/**
+# --- Include the pages that carry the principles ---
+!site/
+!site/index.html
+!site/lineage/
+!site/lineage/index.html
+!site/value-continuity/
+!site/value-continuity/index.html
