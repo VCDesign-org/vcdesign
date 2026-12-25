@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: handing customer inquiries to an AI agent | VCDesign</title>
+<meta name="description" content="An example of applying the five design principles to a flow in which an AI agent handles the first response to customer inquiries.">
+<link rel="canonical" href="https://vcdesign.org/en/examples/ai-agent-support/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/examples/ai-agent-support/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/examples/ai-agent-support/">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../">VCDesign</a>
+    <a class="lang" href="../../../examples/ai-agent-support/" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">Example</p>
+<h1>Handing customer inquiries to an AI agent</h1>
+<p class="lead">An example of applying the five design principles to a flow in which an AI agent handles the first response to customer inquiries.</p>
+<p>The setup is a common one. An AI agent answers customers' questions and uses in-house systems, such as looking up orders. Inquiries it cannot answer are handed to staff. The AI model comes from an outside provider. It is not about any particular company or service.</p>
+
+<h2 id="steps">How to proceed</h2>
+<ol>
+  <li>Cut the flow at its handoffs</li>
+  <li>Write the purpose of each part (each loop) in one sentence</li>
+  <li>Ask the five questions at each handoff</li>
+  <li>Look closely only where things cannot be undone or cannot be seen</li>
+</ol>
+<p>The five questions are the questions for accepting a design on the <a href="../../#where">home page</a>. Not every handoff needs the same depth. A review sheet and a request for AI that can be pasted as they are are in <a href="../../use/">How to use it</a>.</p>
+
+<h2 id="loops">1–2. Cut at the handoffs and write the purposes</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Loop</th><th scope="col">Purpose (the current agreement)</th></tr></thead>
+  <tbody>
+    <tr><td>AI agent (first response)</td><td>Answer customers' questions correctly and quickly</td></tr>
+    <tr><td>In-house systems (orders, refunds)</td><td>Carry out only permitted operations, and keep a record</td></tr>
+    <tr><td>Staff</td><td>Take over and resolve inquiries the AI cannot close</td></tr>
+    <tr><td>AI provider</td><td>Run the model on the agreed terms</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="questions">3. Ask the five questions at each handoff</h2>
+
+<h3>AI agent → in-house systems</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not give the AI permission for operations that are hard to undo, such as refunds and cancellations. They are not carried out until a person approves. The AI can look things up and draft, nothing more</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>Whether the AI's answers are right cannot all be confirmed. Do not hide from customers that the AI is answering, and keep a record of the conversations</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Every week, sample conversations and check them. When the model is updated or procedures and terms change, review without waiting for the cycle</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>The people responsible for the in-house systems decided and granted the scope of permissions for the AI. That scope is what they have agreed to</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Responsibility for what the AI answered. The AI cannot hold it, so it stays with the company</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>AI agent → staff (handover)</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>When the AI cannot answer, is not sure, or the customer is clearly upset, it does not compose an answer; it hands the inquiry to a person</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>Do not hide from staff how far the AI answered. Hand over the whole conversation</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Every week, look at the number of handovers and at complaints that ended without one</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>It is not handed over until a staff member presses "taken over". Outside working hours, tell the customer when a reply will come</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Until someone takes it over, keeping the customer waiting is the AI desk's responsibility</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>The company → AI provider</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not send real conversations until it is confirmed how the provider handles customer data (for example, whether it trains on it)</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>The inside of the model cannot be seen. When the model is updated, the way it answers may change</td></tr>
+    <tr><td>When will that be reviewed?</td><td>When the provider's terms or model change, review without waiting for the cycle</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>By contract, the provider has agreed to run the model and to promises on data handling, nothing more. It has not agreed to the correctness of the answers</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>The correctness of what customers are told</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>What cannot be handed over: the final decision</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not let the AI decide whether to refund or whether to make an exception</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>The decision and responsibility for its outcome. However much is left to the AI, they stay with us</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="focus">4. Look closely only where things cannot be undone or cannot be seen</h2>
+<p>Four places deserve a close look:</p>
+<ul>
+  <li><strong>Operations that are hard to undo</strong>: refunds, cancellations and changes to account details are hard to reverse once done</li>
+  <li><strong>Plausible but wrong answers</strong>: the more natural an answer sounds, the harder the error is to notice</li>
+  <li><strong>A handover that no one took over</strong>: the customer keeps waiting and nothing shows on any screen</li>
+  <li><strong>Customer data reaching the provider</strong>: once it is sent, it cannot be taken back</li>
+</ul>
+<p>Wording, length and new frequently asked questions can be fixed on the run.</p>
+
+<h2 id="ai">Where AI is involved</h2>
+<p>In this example, the AI is itself one of the loops. It proposes and answers, but it cannot hold responsibility. So every answer to "in the end, what is left with us?" falls on the human side. Drawing the line of what the AI may do with permissions is the most reliable way.</p>
+
+<h2 id="notes">What we noticed</h2>
+<ul>
+  <li>AI cannot hold responsibility. The more is left to it, the clearer we must be about what stays with us</li>
+  <li>The means of stopping was more reliable when built from the permissions granted than from instructions to the AI</li>
+</ul>
+
+<p><a href="../">All examples</a> · <a href="../../">Back to home</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>

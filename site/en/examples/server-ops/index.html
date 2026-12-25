@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: server monitoring and incident response | VCDesign</title>
+<meta name="description" content="An example of applying the five design principles to the flow from monitoring detecting a service anomaly, through the on-call person&#x27;s response, to the development team fixing the cause.">
+<link rel="canonical" href="https://vcdesign.org/en/examples/server-ops/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/examples/server-ops/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/examples/server-ops/">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../">VCDesign</a>
+    <a class="lang" href="../../../examples/server-ops/" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">Example</p>
+<h1>Server monitoring and incident response</h1>
+<p class="lead">An example of applying the five design principles to the flow from monitoring detecting a service anomaly, through the on-call person's response, to the development team fixing the cause.</p>
+<p>The setup is a common one. The service runs on a cloud provider's platform; monitoring raises alerts, the on-call person stops the impact and restores the service, and the development team fixes the cause. It is not about any particular company or service.</p>
+
+<h2 id="steps">How to proceed</h2>
+<ol>
+  <li>Cut the flow at its handoffs</li>
+  <li>Write the purpose of each part (each loop) in one sentence</li>
+  <li>Ask the five questions at each handoff</li>
+  <li>Look closely only where things cannot be undone or cannot be seen</li>
+</ol>
+<p>The five questions are the questions for accepting a design on the <a href="../../#where">home page</a>. Not every handoff needs the same depth. A review sheet and a request for AI that can be pasted as they are are in <a href="../../use/">How to use it</a>.</p>
+
+<h2 id="loops">1–2. Cut at the handoffs and write the purposes</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Loop</th><th scope="col">Purpose (the current agreement)</th></tr></thead>
+  <tbody>
+    <tr><td>Monitoring</td><td>Report anomalies before users notice them</td></tr>
+    <tr><td>On-call</td><td>Stop the impact and bring the service back</td></tr>
+    <tr><td>Development team</td><td>Fix the cause so the same incident does not recur</td></tr>
+    <tr><td>Cloud provider</td><td>Run the platform at the promised availability</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="questions">3. Ask the five questions at each handoff</h2>
+
+<h3>Monitoring → on-call</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Automatic restarts go up to a set number of times. Beyond that, automatic recovery stops and it is handed to a person</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>Some things are not monitored. Do not hide from the team the list of what is monitored and what is not</td></tr>
+    <tr><td>When will that be reviewed?</td><td>After every incident, check whether monitoring caught it first. When users report it first, fix the monitoring without waiting for the cycle</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>It is not handed over until the on-call person presses "checked". If no one checks within the set time, it goes to the next person</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Confirming that the monitoring itself has not stopped. Being able to notice that monitoring has stopped stays with the monitoring side</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>On-call → development team</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not ship the same change again until the cause is known. Keep it rolled back</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>A quick fix restored the service, but the cause is still unknown. Record "cause not confirmed" in the incident record and do not hide it from the people involved</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Set the deadline for the review when the incident happens</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>It is accepted when the development team takes on the work</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Telling users what happened and when it was restored stays with on-call</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>The company → cloud provider</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>When the provider's outage stops the service, do not only wait for its recovery. Decide in advance the conditions for switching over on the company's side</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>What is happening inside the provider cannot be seen. Feed the provider's status information into the company's monitoring</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Once a year, check that the provider's availability promise fits how long the company's service may be down</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>By contract, the provider has agreed to run the platform, nothing more. Restoring the company's data is not something it has agreed to</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Backups, and confirming that they can actually be restored</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>What cannot be handed over: users' data</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not count a backup as existing until restoring it has been tried</td></tr>
+    <tr><td>When will that be reviewed?</td><td>On a set cycle, actually restore from a backup</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Not losing users' data. Even with the platform entrusted to the provider, this stays with us</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="focus">4. Look closely only where things cannot be undone or cannot be seen</h2>
+<p>Three places deserve a close look:</p>
+<ul>
+  <li><strong>Monitoring that has stopped</strong>: the screen still looks like "no anomaly"</li>
+  <li><strong>Backups that cannot be restored</strong>: it is unknown until you try restoring</li>
+  <li><strong>Automatic recovery hiding a problem</strong>: even with repeated restarts, the service looks fine from outside</li>
+</ul>
+<p>The look of dashboards and the wording of alerts can be fixed on the run.</p>
+
+<h2 id="ai">Where AI is involved</h2>
+<p>When AI estimates the cause of an incident and proposes recovery steps, it is still a proposal. A person accepts it before it runs in production. Automatic recovery within a set scope (such as restarts up to a set number of times), once accepted in advance, may go ahead within that scope.</p>
+
+<h2 id="notes">What we noticed</h2>
+<ul>
+  <li>A check that monitoring has not stopped only works when it sits outside the monitoring. It is the same idea as step 4 in the <a href="../../lineage/">lineage</a>: "if it was not, it is followed up"</li>
+  <li>Having backups is not enough. Whether they can be restored is unknown until you restore them</li>
+</ul>
+
+<p><a href="../">All examples</a> · <a href="../../">Back to home</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>

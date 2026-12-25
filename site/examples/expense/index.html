@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事例：経費の申請・承認・支払い | VCDesign</title>
+<meta name="description" content="社員が立て替えた経費を申請し、上長が承認し、経理が支払うまでの流れに、5つの設計原則を当てはめる例。">
+<link rel="canonical" href="https://vcdesign.org/examples/expense/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/examples/expense/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/examples/expense/">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../">VCDesign</a>
+    <a class="lang" href="../../en/examples/expense/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">事例</p>
+<h1>経費の申請・承認・支払い</h1>
+<p class="lead">社員が立て替えた経費を申請し、上長が承認し、経理が支払うまでの流れに、5つの設計原則を当てはめる例です。</p>
+<p>想定は、よくある構成です。申請者が経費精算のシステムで申請し、上長が承認し、経理が確かめて記録し、銀行への振込で支払います。特定の会社の規程の話ではありません。</p>
+
+<h2 id="steps">進め方</h2>
+<ol>
+  <li>流れを、引き渡しの境目で区切る</li>
+  <li>区切った一つひとつ（ループ）の目的を、一文で書く</li>
+  <li>境目ごとに、5つの問いを当てる</li>
+  <li>「戻せない」「見えない」ところだけ、深く見る</li>
+</ol>
+<p>5つの問いは、<a href="../../#where">トップページ</a>にある、設計を受け入れるための問いです。すべての境目を同じ深さで見る必要はありません。そのまま貼って使えるレビュー用シートとAIへの依頼文は、<a href="../../use/">使い方</a> にあります。</p>
+
+<h2 id="loops">1・2. 境目で区切り、目的を書く</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">ループ</th><th scope="col">目的（いまの決めごと）</th></tr></thead>
+  <tbody>
+    <tr><td>申請者</td><td>立て替えたお金を、正しく返してもらう</td></tr>
+    <tr><td>上長</td><td>業務に必要な支出だけを認める</td></tr>
+    <tr><td>経理</td><td>規程どおりの支出を、正しく記録して支払う</td></tr>
+    <tr><td>銀行</td><td>指示どおりの口座に、指示どおりの金額を振り込む</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="questions">3. 境目ごとに、5つの問いを当てる</h2>
+
+<h3>申請者 → 上長</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>何が確認できるまで、止めておくのか</td><td>領収書と、何のための支出かがそろうまで、申請を出さない</td></tr>
+    <tr><td>分からないまま進めたことは、何か</td><td>規程にはっきり書かれていない支出は、「規程に書かれていない」と書いて出す。隠さない</td></tr>
+    <tr><td>それを、いつ見直すのか</td><td>差し戻しが多い項目は、申請者ではなく、規程（目的）の方を見直す</td></tr>
+    <tr><td>誰に任せたのか。相手は承知しているか</td><td>上長が承認を押した時点で、受け取られる</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>領収書の原本と、申請が事実であること</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>上長 → 経理</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>何が確認できるまで、止めておくのか</td><td>金額だけでなく、何のための支出かを確かめるまで、承認しない</td></tr>
+    <tr><td>分からないまま進めたことは、何か</td><td>上長は、領収書が本物かまでは確かめられない。承認が意味するのは「業務に必要だった」ことまでだと、決めておく</td></tr>
+    <tr><td>それを、いつ見直すのか</td><td>毎月、承認が短い時間に大量に押されていないかを見る。承認が形だけになっていないかを確かめる</td></tr>
+    <tr><td>誰に任せたのか。相手は承知しているか</td><td>経理が受け付けた時点で、受け取られる</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>「業務に必要だった」と認めた責任。承認は点で、保有は線だ</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>経理 → 銀行</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>何が確認できるまで、止めておくのか</td><td>振込先の口座が変わった申請は、本人に別の手段で確かめるまで払わない</td></tr>
+    <tr><td>分からないまま進めたことは、何か</td><td>口座が本当に本人のものかまでは、確かめきれない。口座の変更の履歴を残す</td></tr>
+    <tr><td>それを、いつ見直すのか</td><td>振込のたびに、銀行の明細と支払いの予定を突き合わせる</td></tr>
+    <tr><td>誰に任せたのか。相手は承知しているか</td><td>銀行が振込を受け付けた記録が、受け取った印になる</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>誤って振り込んだときに、取り戻すこと</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>どこにも渡せないもの：支払いの記録</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>何が確認できるまで、止めておくのか</td><td>記録を消したり書き換えたりできる人を、限っておく</td></tr>
+    <tr><td>それを、いつ見直すのか</td><td>決められた保存期間が過ぎるまで残し、過ぎたら決めた手順で消す</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>何に、いくら払ったかの記録。外部のサービスを使っても、説明する責任は自社に残る</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="focus">4. 戻せないところと、見えないところだけ深く見る</h2>
+<p>深く見るのは、次の3つです。</p>
+<ul>
+  <li><strong>振込先の口座の変更</strong>：なりすましで振り込むと、取り戻せないことがある</li>
+  <li><strong>形だけの承認</strong>：押されてさえいれば、画面は正常に見える</li>
+  <li><strong>同じ領収書での二重の支払い</strong>：一件ずつ見ていると、気づかない</li>
+</ul>
+<p>申請画面の入力項目や、勘定科目の選び方の案内は、走りながら直せばいい。</p>
+
+<h2 id="ai">AIが関わる場合</h2>
+<p>AIが領収書を読み取って申請を下書きしたり、規程に合うかを先に確かめたりするなら、それはまだ案です。承認と支払いは、人が受け入れます。AIの読み取りを確かめたのが誰かを、記録に残しておきます。</p>
+
+<h2 id="notes">気づいたこと</h2>
+<ul>
+  <li>承認は、押した瞬間に終わるものではない。押した人に何が残るかを決めないと、承認は形だけになる</li>
+  <li>差し戻しが繰り返されるのは、申請者のせいではなく、規程が現場に合っていない印のことがある</li>
+</ul>
+
+<p><a href="../">事例の一覧</a> ・ <a href="../../">トップへ戻る</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>
