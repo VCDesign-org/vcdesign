@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事例：ECサイトを作るとき | VCDesign</title>
+<meta name="description" content="ECサイトの注文の流れに、5つの設計原則を当てはめる例。流れを境目で区切り、目的を書き、境目ごとに5つの問いを当て、戻せないところと見えないところだけを深く見る。">
+<link rel="canonical" href="https://vcdesign.org/examples/ec-site/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/examples/ec-site/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/examples/ec-site/">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../">VCDesign</a>
+    <a class="lang" href="../../en/examples/ec-site/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">事例</p>
+<h1>ECサイトを作るとき</h1>
+<p class="lead">ECサイトの注文の流れに、5つの設計原則を当てはめる例です。設計を受け入れてよいかをレビューするときに、どう使うかを示します。</p>
+<p>想定は、よくある構成です。自社のサイトで注文を受け、決済は決済代行、出荷は外部の倉庫、配送は宅配業者に任せます。特定の会社やサービスの話ではありません。</p>
+
+<h2 id="steps">進め方</h2>
+<ol>
+  <li>流れを、引き渡しの境目で区切る</li>
+  <li>区切った一つひとつ（ループ）の目的を、一文で書く</li>
+  <li>境目ごとに、5つの問いを当てる</li>
+  <li>「戻せない」「見えない」ところだけ、深く見る</li>
+</ol>
+<p>5つの問いは、<a href="../../#where">トップページ</a>にある、設計を受け入れるための問いです。すべての境目を同じ深さで見る必要はありません。そのまま貼って使えるレビュー用シートとAIへの依頼文は、<a href="../../use/">使い方</a> にあります。</p>
+
+<h2 id="loops">1・2. 境目で区切り、目的を書く</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">ループ</th><th scope="col">目的（いまの決めごと）</th></tr></thead>
+  <tbody>
+    <tr><td>自社サイト（注文）</td><td>欲しいものを、正しい金額で、確実に注文できる</td></tr>
+    <tr><td>決済代行</td><td>正しい金額を、一度だけ請求する</td></tr>
+    <tr><td>倉庫（在庫・出荷）</td><td>売れるものだけを売り、正しいものを出す</td></tr>
+    <tr><td>配送業者</td><td>正しい住所へ届ける</td></tr>
+  </tbody>
+</table>
+</div>
+<p>目的を先に書かないと、何が確かめられるまで止めるのかが決まりません。</p>
+
+<h2 id="questions">3. 境目ごとに、5つの問いを当てる</h2>
+
+<h3>注文 → 決済代行</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>何が確認できるまで、止めておくのか</td><td>金額・数量・税・送料が確定するまで、決済を呼ばない。同じ注文を二度請求しないことが確かめられるまで、本番に出さない</td></tr>
+    <tr><td>分からないまま進めたことは、何か</td><td>決済代行の応答が途中で切れると、請求されたかどうか分からない。その注文を「確認中」にして、管理画面とお客さまに隠さない</td></tr>
+    <tr><td>それを、いつ見直すのか</td><td>毎日、決済代行の売上と自社の注文を突き合わせる。ずれが1件でも出たら、周期を待たずに止める</td></tr>
+    <tr><td>誰に任せたのか。相手は承知しているか</td><td>カード情報の保管と不正利用の検知は、決済代行に渡す。契約で引き受けてもらっている。返金するかどうかの判断までは、相手は引き受けていない</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>金額の正しさ、注文と決済のずれ、返金の判断</td></tr>
+  </tbody>
+</table>
+</div>
+<p>問いに答えていくと、決済でよく使われる作り方に行き着きます。同じ注文には一度しか請求しない仕組み、毎日の突き合わせ、カード情報を自社に持たない作りです。</p>
+
+<h3>注文 → 倉庫</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>何が確認できるまで、止めておくのか</td><td>在庫を確保できるまで、「注文確定」のメールを出さない</td></tr>
+    <tr><td>分からないまま進めたことは、何か</td><td>倉庫の在庫数とサイトの表示が数分ずれるので、売り越す可能性がある。「残りわずか」の表示とキャンセルの決まりを、先に示しておく</td></tr>
+    <tr><td>それを、いつ見直すのか</td><td>売り越しの件数を週ごとに見る。多ければ、直すべきは在庫の同期の方（目的）だ</td></tr>
+    <tr><td>誰に任せたのか。相手は承知しているか</td><td>出荷作業は倉庫へ。出荷指示を受け付けたという返事が、受け取った印になる</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>お客さまへの「いつ届くか」の約束</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>倉庫 → 配送業者</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>誰に任せたのか。相手は承知しているか</td><td>配送業者が荷物を集荷した記録（集荷の読み取り）が付いた時点で、受け取ってもらったことになる。送り状番号は、倉庫が伝票を作った時点で出るので、受け取った印にはならない</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>届かなかったときのお客さまへの対応。配送業者に任せても、この約束は自社に残る</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>どこにも渡せないもの：お客さまの個人情報</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+  <tbody>
+    <tr><td>何が確認できるまで、止めておくのか</td><td>本番のデータを、開発用の環境に持ち出さない</td></tr>
+    <tr><td>分からないまま進めたことは、何か</td><td>漏れていないことは、完全には確かめられない。そのうえで持つのだから、何を、何のために、いつまで持つかを、プライバシーポリシーで隠さない</td></tr>
+    <tr><td>それを、いつ見直すのか</td><td>決めた保存期間が過ぎたら消す</td></tr>
+    <tr><td>結局、こちらに何が残るのか</td><td>住所・氏名・購入履歴。渡せないので、自社の責任プールに残り続ける</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="focus">4. 戻せないところと、見えないところだけ深く見る</h2>
+<p>深く見るのは、次の3つです。</p>
+<ul>
+  <li><strong>二重請求、決済と注文のずれ</strong>：お金だけ取って注文がない状態は、画面に出ない</li>
+  <li><strong>カード情報や個人情報の漏えい</strong>：見えず、戻せない</li>
+  <li><strong>価格の誤表示</strong>：安すぎる価格で大量に注文が入ると、取り消すのが難しい。価格の変更には、二人目の確認か上限を置く</li>
+</ul>
+<p>一方で、画面のデザイン、商品の説明文、おすすめの表示、売り越し（キャンセルの連絡で戻せて、すぐ分かる）は、走りながら直せばいい。その回し方は <a href="../../tddd/">TDDD</a> にまとめています。</p>
+
+<h2 id="ai">AIに作らせる場合</h2>
+<p>決済のやり直し（リトライ）の実装をAIが出してきたら、それはまだ案です。受け入れる前に「やり直しても二重に請求しないことが確かめられるまで止める」と問えば、AIに任せられるところと、人が受け入れなければならないところの境目がはっきりします。</p>
+
+<h2 id="notes">気づいたこと</h2>
+<ul>
+  <li>受け取ってもらう形は二つあった。契約で引き受けてもらうもの（決済代行）と、システムの返事で受け取ったことが分かるもの（出荷指示の受付、配送業者の集荷の記録）</li>
+  <li>任せても、お客さまへの約束は自社に残る。任せたことと、手放したことは違う</li>
+</ul>
+
+<p><a href="../../">トップへ戻る</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>

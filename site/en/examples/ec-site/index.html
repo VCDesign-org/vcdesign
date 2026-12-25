@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: building an online store | VCDesign</title>
+<meta name="description" content="An example of applying the five design principles to the order flow of an online store: cut the flow at its handoffs, write each purpose, ask the five questions at each handoff, and look closely only where things cannot be undone or cannot be seen.">
+<link rel="canonical" href="https://vcdesign.org/en/examples/ec-site/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/examples/ec-site/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/examples/ec-site/">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../">VCDesign</a>
+    <a class="lang" href="../../../examples/ec-site/" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">Example</p>
+<h1>Building an online store</h1>
+<p class="lead">An example of applying the five design principles to the order flow of an online store. It shows how to use them when reviewing whether a design may be accepted.</p>
+<p>The setup is a common one. The store takes orders on its own site, and hands payment to a payment service, shipping to an outside warehouse, and delivery to a carrier. It is not about any particular company or service.</p>
+
+<h2 id="steps">How to proceed</h2>
+<ol>
+  <li>Cut the flow at its handoffs</li>
+  <li>Write the purpose of each part (each loop) in one sentence</li>
+  <li>Ask the five questions at each handoff</li>
+  <li>Look closely only where things cannot be undone or cannot be seen</li>
+</ol>
+<p>The five questions are the questions for accepting a design on the <a href="../../#where">home page</a>. Not every handoff needs the same depth. A review sheet and a request for AI that can be pasted as they are are in <a href="../../use/">How to use it</a>.</p>
+
+<h2 id="loops">1–2. Cut at the handoffs and write the purposes</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Loop</th><th scope="col">Purpose (the current agreement)</th></tr></thead>
+  <tbody>
+    <tr><td>The store's site (orders)</td><td>Customers can order what they want, at the right price, reliably</td></tr>
+    <tr><td>Payment service</td><td>Charge the right amount, exactly once</td></tr>
+    <tr><td>Warehouse (stock and shipping)</td><td>Sell only what can be sold, and ship the right items</td></tr>
+    <tr><td>Carrier</td><td>Deliver to the right address</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Without the purpose written first, you cannot decide what must be confirmed before it stays stopped.</p>
+
+<h2 id="questions">3. Ask the five questions at each handoff</h2>
+
+<h3>Orders → payment service</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not call the payment service until amount, quantity, tax and shipping are final. Do not go live until it is confirmed that the same order is never charged twice</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>If the payment service's response is cut off, it is unknown whether the customer was charged. Mark that order "being confirmed" and do not hide it from the admin screen or the customer</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Every day, reconcile the payment service's sales with the store's orders. If even one mismatch appears, stop without waiting for the cycle</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>Keeping card data and detecting fraud go to the payment service, which has agreed to them by contract. Deciding whether to refund is not something it has agreed to</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Getting the amount right, any mismatch between orders and payments, and refund decisions</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Answering the questions leads to practices commonly used for payments: charging each order only once, reconciling every day, and not keeping card data in the store's own systems.</p>
+
+<h3>Orders → warehouse</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not send the "order confirmed" email until the stock is reserved</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>The warehouse's stock count and the site's display drift apart by a few minutes, so items may be oversold. Show "only a few left" and state the cancellation rules in advance</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Look at the number of oversold orders every week. If there are many, what needs fixing is the stock synchronization (the purpose)</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>Shipping work goes to the warehouse. Its reply that the shipping instruction was received is the sign that it accepted</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>The promise to the customer about when it will arrive</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Warehouse → carrier</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>The carrier has accepted the parcel once its pickup scan is recorded. A tracking number is issued as soon as the warehouse creates the label, so it is not a sign of acceptance</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Handling the customer when a parcel does not arrive. Entrusting delivery to the carrier does not move this promise away from the store</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>What cannot be handed over: customers' personal data</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not take production data into development environments</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>That nothing has leaked can never be fully confirmed. Since the store keeps the data anyway, do not hide in the privacy policy what it keeps, why, and for how long</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Delete it once the retention period ends</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Addresses, names and purchase histories. They cannot be handed over, so they stay in the store's own responsibility pool</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="focus">4. Look closely only where things cannot be undone or cannot be seen</h2>
+<p>Three places deserve a close look:</p>
+<ul>
+  <li><strong>Double charges, and mismatches between payments and orders</strong>: money taken with no order behind it does not show on any screen</li>
+  <li><strong>Leaks of card data or personal data</strong>: they cannot be seen and cannot be undone</li>
+  <li><strong>Wrong prices</strong>: if a price that is far too low brings in a flood of orders, they are hard to cancel. Put a second person's check or a limit on price changes</li>
+</ul>
+<p>Page design, product descriptions, recommendations and overselling (undone with a cancellation notice, and noticed quickly) can be fixed on the run. How to run that loop is set out in <a href="../../tddd/">TDDD</a>.</p>
+
+<h2 id="ai">When AI builds it</h2>
+<p>When AI proposes an implementation of payment retries, it is still a proposal. Before accepting it, ask "does it stay stopped until it is confirmed that retrying never charges twice?" That question makes clear what can be left to AI and what a person must accept.</p>
+
+<h2 id="notes">What we noticed</h2>
+<ul>
+  <li>Acceptance came in two forms: taken on by contract (the payment service), and known from a system's reply (the receipt of a shipping instruction, the carrier's pickup scan)</li>
+  <li>Entrusting something does not remove the promise to the customer. Entrusting is not letting go</li>
+</ul>
+
+<p><a href="../../">Back to home</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>
