@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use it: in design review | VCDesign</title>
+<meta name="description" content="How to use the five design principles in design review, with a review sheet and a request for AI that can be pasted as they are.">
+<link rel="canonical" href="https://vcdesign.org/en/use/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/use/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/use/">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../">VCDesign</a>
+    <a class="lang" href="../../use/" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">How to use it</p>
+<h1>Using it in design review</h1>
+<p class="lead">When deciding whether a design may be accepted, turn the five principles into questions and look at the design. When a person reviews, use the review sheet; when you ask AI, use the request. Both can be pasted as they are.</p>
+
+<h2 id="steps">How to proceed</h2>
+<ol>
+  <li>Cut the flow at its handoffs</li>
+  <li>Write the purpose of each part (each loop) in one sentence</li>
+  <li>Ask the five questions at each handoff</li>
+  <li>Look closely only where things cannot be undone or cannot be seen</li>
+</ol>
+<p>Not every time. Decide in advance when to look at designs from this viewpoint.</p>
+
+<h2 id="sheet">Review sheet</h2>
+<p>A person fills it in while looking at the design. Repeat "The five questions at each handoff" for every handoff.</p>
+<div class="copy-block">
+  <div class="copy-bar"><button type="button" class="copy-btn" data-target="sheet-text" data-done="Copied" data-fallback="Selected. Copy it now">Copy</button></div>
+<pre id="sheet-text">Design review (VCDesign: the five questions)
+
+Design:
+Reviewed by / date:
+
+■ Flow (cut at its handoffs)
+e.g. orders → payment service → warehouse → carrier
+
+■ Loops and purposes (one sentence each)
+- Loop:
+  Purpose:
+- Loop:
+  Purpose:
+
+■ The five questions at each handoff
+Handoff:        →
+1. Until what is confirmed, does it stay stopped?
+2. What did it go ahead with, without being sure? (Whom is it not hidden from?)
+3. When will that be reviewed? (Cycle / conditions for reviewing before the cycle)
+4. Whom was it entrusted to, and have they agreed? (What shows they accepted it?)
+5. In the end, what is left with us?
+
+(Repeat for every handoff. Treat what cannot be handed over, such as personal data, as a handoff of its own.)
+
+■ Where to look closely (cannot be undone / cannot be seen)
+-
+
+■ What can be fixed on the run
+-
+
+■ What to confirm before accepting
+-</pre>
+</div>
+
+<h2 id="ai">A request for AI</h2>
+<p>Paste it to AI together with the design document. What AI does is list what to confirm. Whether to accept is decided by a person.</p>
+<div class="copy-block">
+  <div class="copy-bar"><button type="button" class="copy-btn" data-target="ai-text" data-done="Copied" data-fallback="Selected. Copy it now">Copy</button></div>
+<pre id="ai-text">Review the following design with VCDesign's five design principles. I decide whether to accept it. Your job is to list what must be confirmed before accepting it.
+
+The five design principles
+1. As a rule, stop.
+2. Once it is in a disclosed responsibility pool, you may proceed.
+3. Feed the pool back into the purpose, on a cycle you set.
+4. A purpose your own loop cannot close goes to another loop, once that loop accepts it.
+5. What cannot be handed over stays in your own pool.
+
+How to proceed
+1. Cut the flow at its handoffs.
+2. Write the purpose of each part (each loop) in one sentence.
+3. At each handoff, answer these five questions. Do not fill in what the design does not say by guessing; write "not stated in the design".
+   - Until what is confirmed, does it stay stopped?
+   - What did it go ahead with, without being sure? Whom is it not hidden from?
+   - When will that be reviewed?
+   - Whom was it entrusted to, and have they agreed? What shows they accepted it?
+   - In the end, what is left with us?
+4. Name the places that cannot be undone or whose breakage cannot be seen, and look closely only at those. Say which places can be fixed on the run.
+5. Finally, list what must be confirmed before accepting, most important first.
+
+Design:
+(paste the design document here)</pre>
+</div>
+
+<h2 id="example">Example</h2>
+<p>An example applied to the order flow of an online store is in <a href="../examples/ec-site/">Example: building an online store</a>.</p>
+
+<p><a href="../">Back to home</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.target);
+    var label = btn.textContent;
+    function show(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2500); }
+    function selectText() {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      show(btn.dataset.fallback);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.innerText).then(function () { show(btn.dataset.done); }, selectText);
+    } else {
+      selectText();
+    }
+  });
+});
+</script>
+</body>
+</html>

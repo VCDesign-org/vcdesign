@@ -3,6 +3,7 @@
   <!-- Japanese (root) -->
   <url><loc>https://vcdesign.org/</loc></url>
   <url><loc>https://vcdesign.org/lineage/</loc></url>
+  <url><loc>https://vcdesign.org/use/</loc></url>
   <url><loc>https://vcdesign.org/examples/ec-site/</loc></url>
   <url><loc>https://vcdesign.org/value-continuity/</loc></url>
   <url><loc>https://vcdesign.org/v2/core/</loc></url>
@@ -21,6 +22,7 @@
   <!-- English -->
   <url><loc>https://vcdesign.org/en/</loc></url>
   <url><loc>https://vcdesign.org/en/lineage/</loc></url>
+  <url><loc>https://vcdesign.org/en/use/</loc></url>
   <url><loc>https://vcdesign.org/en/examples/ec-site/</loc></url>
   <url><loc>https://vcdesign.org/en/value-continuity/</loc></url>
   <url><loc>https://vcdesign.org/en/v2/core/</loc></url>

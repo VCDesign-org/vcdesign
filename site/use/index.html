@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使い方：設計レビューで使う | VCDesign</title>
+<meta name="description" content="5つの設計原則を、設計レビューで使うための進め方と、そのまま貼って使えるレビュー用シートとAIへの依頼文。">
+<link rel="canonical" href="https://vcdesign.org/use/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/use/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/use/">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../">VCDesign</a>
+    <a class="lang" href="../en/use/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">使い方</p>
+<h1>設計レビューで使う</h1>
+<p class="lead">設計を受け入れてよいかを決めるときに、5つの原則を問いにして設計を見ます。人が見るときはレビュー用シートを、AIに頼むときは依頼文を、そのまま貼って使えます。</p>
+
+<h2 id="steps">進め方</h2>
+<ol>
+  <li>流れを、引き渡しの境目で区切る</li>
+  <li>区切った一つひとつ（ループ）の目的を、一文で書く</li>
+  <li>境目ごとに、5つの問いを当てる</li>
+  <li>「戻せない」「見えない」ところだけ、深く見る</li>
+</ol>
+<p>毎回でなくてよい。どの時機にこの観点で見るかを、先に決めておく。</p>
+
+<h2 id="sheet">レビュー用シート</h2>
+<p>設計を見ながら、人が埋めます。境目の数だけ「境目ごとの5つの問い」を繰り返してください。</p>
+<div class="copy-block">
+  <div class="copy-bar"><button type="button" class="copy-btn" data-target="sheet-text" data-done="コピーしました" data-fallback="選択しました。コピーしてください">コピー</button></div>
+<pre id="sheet-text">設計レビュー（VCDesign の5つの問い）
+
+対象：
+見た人・日付：
+
+■ 流れ（引き渡しの境目で区切る）
+例：注文 → 決済代行 → 倉庫 → 配送業者
+
+■ ループと目的（一文ずつ）
+・ループ：
+　目的：
+・ループ：
+　目的：
+
+■ 境目ごとの5つの問い
+境目：　　　→
+1. 何が確認できるまで、止めておくのか：
+2. 分からないまま進めたことは、何か（それを誰に隠さないか）：
+3. それを、いつ見直すのか（周期／周期を待たずに見直す条件）：
+4. 誰に任せたのか。相手は承知しているか（受け取ったと分かる印は何か）：
+5. 結局、こちらに何が残るのか：
+
+（境目の数だけ繰り返す。どこにも渡せないもの、たとえば個人情報も、一つの境目として扱う）
+
+■ 深く見るところ（戻せない・見えない）
+・
+
+■ 走りながら直せばよいところ
+・
+
+■ 受け入れる前に確かめること
+・</pre>
+</div>
+
+<h2 id="ai">AIに頼む文</h2>
+<p>設計書と一緒に、AIに貼ります。AIに任せるのは、確かめるべきことの洗い出しまでです。受け入れるかどうかは、人が決めます。</p>
+<div class="copy-block">
+  <div class="copy-bar"><button type="button" class="copy-btn" data-target="ai-text" data-done="コピーしました" data-fallback="選択しました。コピーしてください">コピー</button></div>
+<pre id="ai-text">次の設計を、VCDesign の5つの設計原則でレビューしてください。受け入れるかどうかを決めるのは私です。あなたは、受け入れる前に確かめるべきことを洗い出してください。
+
+5つの設計原則
+1. 原則は止める
+2. 公開した責任プールに入れたら、進んでいい
+3. プールは、決めた周期で目的に戻す
+4. 自分で閉じない目的は、受諾を得て他のループへ渡す
+5. 渡せないものは、自分のプールに残す
+
+進め方
+1. 流れを、引き渡しの境目で区切ってください。
+2. 区切った一つひとつ（ループ）の目的を、一文で書いてください。
+3. 境目ごとに、次の5つの問いに答えてください。設計に書かれていないことは推測で埋めず、「設計に書かれていない」と書いてください。
+   ・何が確認できるまで、止めておくのか
+   ・分からないまま進めたことは、何か。それを誰に隠さないか
+   ・それを、いつ見直すのか
+   ・誰に任せたのか。相手は承知しているか。受け取ったと分かる印は何か
+   ・結局、こちらに何が残るのか
+4. 「取り返しがつかない」または「壊れていても見えない」ところを挙げ、そこだけ深く見てください。走りながら直せばよいところは、そうと書いてください。
+5. 最後に、受け入れる前に確かめるべきことを、重要な順に並べてください。
+
+設計：
+（ここに設計書を貼る）</pre>
+</div>
+
+<h2 id="example">例</h2>
+<p>ECサイトの注文の流れに当てはめた例を、<a href="../examples/ec-site/">事例：ECサイトを作るとき</a> にまとめています。</p>
+
+<p><a href="../">トップへ戻る</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.target);
+    var label = btn.textContent;
+    function show(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2500); }
+    function selectText() {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      show(btn.dataset.fallback);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.innerText).then(function () { show(btn.dataset.done); }, selectText);
+    } else {
+      selectText();
+    }
+  });
+});
+</script>
+</body>
+</html>
