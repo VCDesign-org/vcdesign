@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事例 | VCDesign</title>
+<meta name="description" content="5つの設計原則を、IT システム、製造・設備、AIエージェント、社内の業務、運用の流れに当てはめた5つの事例。">
+<link rel="canonical" href="https://vcdesign.org/examples/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/examples/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/examples/">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../">VCDesign</a>
+    <a class="lang" href="../en/examples/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main" class="wide">
+<p class="eyebrow">事例</p>
+<h1>事例</h1>
+<p class="lead">5つの設計原則を、種類の違う5つの流れに当てはめた例です。どの事例も、同じ4つのステップで進めています。</p>
+
+<h2 id="steps">進め方</h2>
+<ol>
+  <li>流れを、引き渡しの境目で区切る</li>
+  <li>区切った一つひとつ（ループ）の目的を、一文で書く</li>
+  <li>境目ごとに、5つの問いを当てる</li>
+  <li>「戻せない」「見えない」ところだけ、深く見る</li>
+</ol>
+<p>そのまま貼って使えるレビュー用シートとAIへの依頼文は、<a href="../use/">使い方</a> にあります。</p>
+
+<h2 id="list">5つの事例</h2>
+<ul class="cards">
+  <li class="card">
+    <p><span class="status">IT システム</span></p>
+    <h3><a href="./ec-site/">ECサイトを作るとき</a></h3>
+    <p><strong>流れ</strong>：注文 → 決済代行 → 倉庫 → 配送業者</p>
+    <p><strong>深く見たところ</strong>：二重請求と、決済と注文のずれ。カード情報や個人情報の漏えい。価格の誤表示</p>
+  </li>
+  <li class="card">
+    <p><span class="status">製造・設備</span></p>
+    <h3><a href="./equipment-maintenance/">生産ラインの設備保全</a></h3>
+    <p><strong>流れ</strong>：設備と監視 → ライン → 保全 → 設備メーカー・生産管理</p>
+    <p><strong>深く見たところ</strong>：作業者の安全。監視が止まっていること。原因が分からないままの再開。不良品の流出</p>
+  </li>
+  <li class="card">
+    <p><span class="status">AI エージェント</span></p>
+    <h3><a href="./ai-agent-support/">問い合わせ対応をAIエージェントに任せる</a></h3>
+    <p><strong>流れ</strong>：AIエージェント → 社内システム・担当者 ／ 会社 → AIの提供元</p>
+    <p><strong>深く見たところ</strong>：取り消しにくい操作。もっともらしい誤った答え。誰も引き取っていない引き継ぎ。情報が提供元に渡ること</p>
+  </li>
+  <li class="card">
+    <p><span class="status">社内の業務</span></p>
+    <h3><a href="./expense/">経費の申請・承認・支払い</a></h3>
+    <p><strong>流れ</strong>：申請者 → 上長 → 経理 → 銀行</p>
+    <p><strong>深く見たところ</strong>：振込先の口座の変更。形だけの承認。同じ領収書での二重の支払い</p>
+  </li>
+  <li class="card">
+    <p><span class="status">運用</span></p>
+    <h3><a href="./server-ops/">サーバの監視と障害対応</a></h3>
+    <p><strong>流れ</strong>：監視 → 当番 → 開発チーム ／ 自社 → クラウド事業者</p>
+    <p><strong>深く見たところ</strong>：監視が止まっていること。戻せないバックアップ。自動の復旧が問題を隠すこと</p>
+  </li>
+</ul>
+<p>どの事例も架空の、よくある構成です。特定の会社やサービスの話ではありません。</p>
+
+<p><a href="../">トップへ戻る</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>

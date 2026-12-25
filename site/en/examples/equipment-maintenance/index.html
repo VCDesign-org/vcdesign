@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: maintaining equipment on a production line | VCDesign</title>
+<meta name="description" content="An example of applying the five design principles to the flow from a production line&#x27;s equipment showing an anomaly to its repair and the restart of production.">
+<link rel="canonical" href="https://vcdesign.org/en/examples/equipment-maintenance/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/examples/equipment-maintenance/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/examples/equipment-maintenance/">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../">VCDesign</a>
+    <a class="lang" href="../../../examples/equipment-maintenance/" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">Example</p>
+<h1>Maintaining equipment on a production line</h1>
+<p class="lead">An example of applying the five design principles to the flow from a production line's equipment showing an anomaly to its repair and the restart of production.</p>
+<p>The setup is a common one at a fictional parts factory. A monitoring system watches the equipment, line operators respond, and maintenance staff repair it. Spare parts and repair procedures come from the equipment maker, and production planning schedules the restart. It is not about any particular company or plant.</p>
+
+<h2 id="steps">How to proceed</h2>
+<ol>
+  <li>Cut the flow at its handoffs</li>
+  <li>Write the purpose of each part (each loop) in one sentence</li>
+  <li>Ask the five questions at each handoff</li>
+  <li>Look closely only where things cannot be undone or cannot be seen</li>
+</ol>
+<p>The five questions are the questions for accepting a design on the <a href="../../#where">home page</a>. Not every handoff needs the same depth. A review sheet and a request for AI that can be pasted as they are are in <a href="../../use/">How to use it</a>.</p>
+
+<h2 id="loops">1–2. Cut at the handoffs and write the purposes</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Loop</th><th scope="col">Purpose (the current agreement)</th></tr></thead>
+  <tbody>
+    <tr><td>Equipment and monitoring</td><td>Warn of signs of trouble before the equipment stops</td></tr>
+    <tr><td>The line (operators)</td><td>Keep people safe and keep making good products</td></tr>
+    <tr><td>Maintenance</td><td>Bring the equipment back to its defined state</td></tr>
+    <tr><td>Equipment maker</td><td>Provide parts and repair procedures for the promised period</td></tr>
+    <tr><td>Production planning</td><td>Keep the downtime from affecting delivery dates</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="questions">3. Ask the five questions at each handoff</h2>
+
+<h3>Monitoring → the line</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>When temperature or vibration exceeds the safety limit, the equipment stops itself without waiting for a person; this is not handed to anyone. Below that, nothing is called an anomaly until an operator has checked the equipment itself</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>Below the limit, "not as usual" keeps running without stopping. Its record is not hidden from the monitoring screen or from maintenance</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Every week, look at the number of alerts, false alarms and misses. If the same alert keeps sounding, what needs fixing is the threshold (the purpose), not the operators</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>An alert is not accepted until an operator presses "checked". Sounding is not handing over</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Confirming that the monitoring itself has not stopped. Being able to notice that monitoring has stopped stays with the monitoring side</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>The line → maintenance</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not start a repair until the equipment is stopped, its energy cut off, and the worker has locked it</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>Sometimes a part is replaced and the line restarted without knowing the cause. Record it as "cause not confirmed" in the maintenance log and check it at the next inspection</td></tr>
+    <tr><td>When will that be reviewed?</td><td>When the same equipment fails more than the set number of times, investigate the cause again without waiting for the cycle</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>It is accepted when maintenance takes the work order. A verbal message alone is not handing over</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Checking the quality of the first products after a repair. Maintenance restores the equipment; confirming that it makes good products is the line's job</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Maintenance → equipment maker</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Do not use modifications or substitute parts outside the maker's procedures until the maker has confirmed them</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>For old equipment, how long parts will be supplied is unknown. Decide in advance whether to keep spares</td></tr>
+    <tr><td>When will that be reviewed?</td><td>Once a year, check the maintenance contract and the end of parts supply. When notice of the end of supply arrives, review without waiting for the cycle</td></tr>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>A repair request is accepted when the maker returns a reference number and a visit date</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Even when the maker repairs it, deciding when to restart the line stays with the company</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Maintenance → production planning</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Whom was it entrusted to, and have they agreed?</td><td>The plan does not change until production planning replies that it has received the expected restart time</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Telling customers when a delivery date cannot be met. Even when maintenance reports the estimate, this promise stays with production planning</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>What cannot be handed over: the workers' safety</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Until what is confirmed, does it stay stopped?</td><td>Keep the emergency stop usable by anyone, at any time</td></tr>
+    <tr><td>What did it go ahead with, without being sure?</td><td>When someone judged that a situation did not call for stopping and went ahead, record it and do not hide it. Blame neither the person who stopped nor the person who went ahead</td></tr>
+    <tr><td>When will that be reviewed?</td><td>When a near miss is reported, review without waiting for the cycle</td></tr>
+    <tr><td>In the end, what is left with us?</td><td>Safety cannot be handed to anyone, so the means of stopping is built into the design itself</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="focus">4. Look closely only where things cannot be undone or cannot be seen</h2>
+<p>Four places deserve a close look:</p>
+<ul>
+  <li><strong>The workers' safety</strong>: an injury cannot be undone</li>
+  <li><strong>Monitoring that has stopped</strong>: the screen still looks like "no anomaly"</li>
+  <li><strong>Restarting without knowing the cause</strong>: it stays unseen until the same failure happens again</li>
+  <li><strong>Defective products flowing to later processes or to customers</strong>: by the time they are noticed, they are hard to bring back</li>
+</ul>
+<p>How alerts are displayed, the format of inspection sheets and where spares are kept can be fixed on the run.</p>
+
+<h2 id="ai">Where AI is involved</h2>
+<p>When AI estimates the cause of an anomaly or proposes a maintenance plan, it is still a proposal. Do not let AI stop or start equipment directly. Before anything acts on real equipment, it goes through a person's check or the equipment's own safety devices.</p>
+
+<h2 id="notes">What we noticed</h2>
+<ul>
+  <li>An alert is not handed over just because it sounded. Unless the sign of acceptance (the "checked" action, the receipt of a work order) is defined, a gap appears where no one has accepted it</li>
+  <li>For what cannot be handed to anyone, such as safety, it is not enough to name who takes it on; the means of stopping is built into the design itself</li>
+</ul>
+
+<p><a href="../">All examples</a> · <a href="../../">Back to home</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>
