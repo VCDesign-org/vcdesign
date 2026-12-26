@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントにどこまで任せるか：権限と責任の設計 | VCDesign</title>
+<meta name="description" content="AIエージェントに仕事を任せる前に決めておく5つのこと。取り消せない操作は権限で止める、人への引き継ぎは受け取った印を決める、責任はこちらに残る。設計レビューの観点と、AIに貼って使える依頼文。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VCDesign">
+<meta property="og:title" content="AIエージェントにどこまで任せるか：権限と責任の設計 | VCDesign">
+<meta property="og:description" content="AIエージェントに仕事を任せる前に決めておく5つのこと。取り消せない操作は権限で止める、人への引き継ぎは受け取った印を決める、責任はこちらに残る。設計レビューの観点と、AIに貼って使える依頼文。">
+<meta property="og:url" content="https://vcdesign.org/ai-agents/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://vcdesign.org/assets/og-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vcdesign.org/ai-agents/">
+<link rel="alternate" hreflang="ja" href="https://vcdesign.org/ai-agents/">
+<link rel="alternate" hreflang="en" href="https://vcdesign.org/en/ai-agents/">
+<link rel="alternate" hreflang="x-default" href="https://vcdesign.org/ai-agents/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../">VCDesign</a>
+    <a class="lang" href="../en/ai-agents/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">AIエージェント</p>
+<h1>AIエージェントにどこまで任せるか</h1>
+<p class="lead">AIエージェントに仕事を任せると、速くなる。けれど、AIは責任を持てない。どこまで任せ、何を人に残すかを、動かす前に決めておく。</p>
+
+<p>ここでは、VCDesign の5つの設計原則を、AIエージェントに任せるときに決めておくことに読みかえる。問い合わせ対応、社内の手続き、運用の自動化など、どの仕事でも同じである。</p>
+
+<h2 id="decide">任せる前に決める5つのこと</h2>
+
+<h3>1. 取り消せない操作は、権限で止める。</h3>
+<p>返金、解約、送金、削除、本番環境の変更。実行したら戻せない操作は、AIに権限を渡さない。人の承認が付くまで実行しない。指示文に「しないこと」と書くより、権限を渡さない方が確かである。AIにさせるのは、照会と下書きまででよい。</p>
+
+<h3>2. 分からないまま任せることは、隠さない。</h3>
+<p>AIの出すものが正しいかを、すべては確かめられない。それでも任せるなら、そのことを影響を受ける人に隠さない。AIが答えていることを利用者に示し、やり取りと操作の記録を残す。VCDesign では、これを「公開した責任プールに入れる」と呼ぶ。</p>
+
+<h3>3. 見直す時期を決める。</h3>
+<p>やり取りや操作を抜き取って確かめる周期を、先に決める。モデルが更新されたとき、指示や規程を変えたときは、周期を待たずに見直す。同じところを何度も直しているなら、直すべきはAIではなく、任せている目的の方である。</p>
+
+<h3>4. 渡すときは、受け取った印を決める。</h3>
+<p>AIが答えられない仕事を人へ渡すとき、通知を出しただけでは渡っていない。担当者が「引き取った」と示すまで、待たせている責任はAIの窓口の側に残る。AIの提供元が契約で引き受けるのも、モデルを動かすことと、データの扱いの約束までである。答えの正しさは、引き受けていない。</p>
+
+<h3>5. 責任は、こちらに残る。</h3>
+<p>返金するか、例外を認めるかといった判断と、その結果への責任は、AIにいくら任せても人の側に残る。だから任せるほど、こちらに何が残るのかをはっきりさせておく。</p>
+
+<h2 id="gaps">よくある隙間</h2>
+<ul>
+  <li><strong>指示文だけで止めている</strong>：AIは指示を取り違えることがある。止めたいことは、権限で止める</li>
+  <li><strong>引き継いだつもりで、誰も引き取っていない</strong>：利用者は待ち続け、画面には何も出ない</li>
+  <li><strong>もっともらしい誤り</strong>：答えが自然なほど、誤りに気づきにくい</li>
+  <li><strong>モデルの更新で、振る舞いが変わる</strong>：自分たちは何も変えていないのに、答え方が変わる</li>
+  <li><strong>情報が提供元に渡る</strong>：一度渡ると、取り戻せない</li>
+</ul>
+
+<h2 id="check">確かめ方</h2>
+<p>AIエージェントに任せる仕事を数行で書き、<a href="../use/#ai">設計レビューの依頼文</a>と一緒にAIに貼る。AIは一般的な構成を想定して、権限、引き継ぎ、残る責任を洗い出し、決めないと答えが出ないところを質問にして返す。</p>
+<p>問い合わせ対応に当てはめた例は、<a href="../examples/ai-agent-support/">事例：AIエージェントにどこまで任せるか</a> にある。</p>
+
+<p><a href="../">トップへ戻る</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="https://github.com/VCDesign-org/vcdesign">GitHub</a></li>
+    </ul>
+    <p>© 2026 VCDesign</p>
+  </div>
+</footer>
+</body>
+</html>

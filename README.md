@@ -17,7 +17,8 @@ It is not about how to build them. It is about how to protect their value over t
 ## Read
 
 - **[vcdesign.org/en/](https://vcdesign.org/en/)** — the full text: what it is, why it is needed, how to use it, and the five principles with what the words mean ([Japanese original](https://vcdesign.org/))
-- **[How to use it](https://vcdesign.org/en/use/)** — why it works, and a request you can paste to AI together with a design or a few lines describing it
+- **[Design review questions](https://vcdesign.org/en/use/)** — why it works, and a request you can paste to AI together with a design or a few lines describing it
+- **[How far to trust an AI agent](https://vcdesign.org/en/ai-agents/)** — five things to decide before handing work to an AI agent: permissions, handovers and the responsibility that stays with you
 - **[Examples](https://vcdesign.org/en/examples/)** — five flows it was applied to (an online store, equipment maintenance, an AI agent, expense claims, incident response) and what they showed
 - **[Lineage](https://vcdesign.org/en/lineage/)** — how twenty years of work in places that cannot stop became a specification, and then these five principles
 - **[Value Continuity](https://vcdesign.org/en/value-continuity/)** — the thinking behind VCDesign ([canonical repository](https://github.com/value-continuity/value-continuity))
