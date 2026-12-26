@@ -131,7 +131,9 @@ DEPLOY_HOST=<SERVER_IP> DEPLOY_USER=vcdesign DEPLOY_PATH=/home/vcdesign/www/vcde
 ```bash
 for u in / /en/ /value-continuity/ /tddd/ /projects/ /value-review/ /vms/ /vms/marketing/ /re-derivation-layer/ \
          /v2/ /v2/core/ /v2/decision/ /v2/examples/ /v2/ai/ /v2/migration/ /en/v2/ /en/v2/core/ \
-         /v1/ /v1/v1/ /v1/boa/ /en/v1/ /v1/research/deepresearch-2026-01.pdf /assets/og-ja.png /sitemap.xml; do
+         /use/ /en/use/ /examples/ /examples/ec-site/ /en/examples/ /lineage/ \
+         /v1/ /v1/v1/ /v1/boa/ /en/v1/ /v1/research/deepresearch-2026-01.pdf /assets/og-ja.png /assets/favicon.svg \
+         /sitemap.xml /robots.txt; do
   printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://vcdesign.org$u")" "$u"
 done
 # すべて 200 であること。

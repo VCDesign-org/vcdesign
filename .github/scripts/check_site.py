@@ -11,6 +11,10 @@
    v2 migration page, and the related-project pages kept with a v1 notice.
 4. No redirect pages, and every page is reachable by following links from
    the top pages (site/index.html, site/en/index.html).
+5. Search and sharing metadata: every page listed in sitemap.xml has a
+   description, a canonical URL equal to its own URL, hreflang ja/en/x-default,
+   Open Graph tags and a favicon; every page with a canonical URL is listed in
+   sitemap.xml; the 404 pages are noindex.
 
 Standard library only. Run from the repository root:
     python3 .github/scripts/check_site.py
@@ -188,6 +192,45 @@ def main():
                 stack.append(norm(target))
     for p in sorted(set(parsed) - seen):
         errors.append(f"{p}: not reachable from the top pages")
+
+    # 5. search and sharing metadata
+    sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    listed = set(re.findall(r"<loc>https://vcdesign\.org/([^<]*)</loc>", sitemap))
+    required = {
+        "description": r'<meta name="description" content="[^"]+">',
+        "og:title": r'<meta property="og:title" content="[^"]+">',
+        "og:description": r'<meta property="og:description" content="[^"]+">',
+        "og:image": r'<meta property="og:image" content="https://vcdesign\.org/assets/[^"]+">',
+        "twitter:card": r'<meta name="twitter:card" content="[^"]+">',
+        "hreflang ja": r'<link rel="alternate" hreflang="ja" href="[^"]+">',
+        "hreflang en": r'<link rel="alternate" hreflang="en" href="[^"]+">',
+        "hreflang x-default": r'<link rel="alternate" hreflang="x-default" href="[^"]+">',
+        "favicon": r'<link rel="icon" href="[^"]+"',
+    }
+    for loc in sorted(listed):
+        page = SITE / loc / "index.html"
+        if not page.exists():
+            errors.append(f"site/sitemap.xml: {loc or '/'} has no page")
+            continue
+        head = page.read_text(encoding="utf-8").split("</head>")[0]
+        for name, pat in required.items():
+            if not re.search(pat, head):
+                errors.append(f"{page}: missing {name}")
+        m = re.search(r'<link rel="canonical" href="([^"]+)">', head)
+        want = f"https://vcdesign.org/{loc}"
+        if not m or m.group(1) != want:
+            errors.append(f"{page}: canonical should be {want}")
+        og = re.search(r'<meta property="og:url" content="([^"]+)">', head)
+        if not og or og.group(1) != want:
+            errors.append(f"{page}: og:url should be {want}")
+    for p in parsed:
+        head = p.read_text(encoding="utf-8").split("</head>")[0]
+        m = re.search(r'<link rel="canonical" href="https://vcdesign\.org/([^"]*)">', head)
+        if m and m.group(1) not in listed:
+            errors.append(f"{p}: has a canonical URL but is not in site/sitemap.xml")
+    for p in (SITE / "404.html", SITE / "en" / "404.html"):
+        if 'name="robots" content="noindex"' not in p.read_text(encoding="utf-8"):
+            errors.append(f"{p}: should be noindex")
 
     if errors:
         print("Site check failed:")
