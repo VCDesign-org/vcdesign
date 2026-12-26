@@ -2,7 +2,10 @@
 
 **Five design principles for systems where AI and people act**
 
-VCDesign (Value Continuity Design) is a set of principles for designing business systems, equipment and organizations.
+An online store, equipment maintenance, work handed to AI. Systems break less when they are built than after they start running.
+Gaps at handoffs, monitoring that has stopped without anyone noticing, promises no one has taken on.
+
+VCDesign (Value Continuity Design) is a set of principles for finding these before you accept a design. It works for business systems, equipment and organizations alike.
 It is not about how to build them. It is about how to protect their value over time, once they are built.
 
 1. As a rule, stop.
@@ -13,7 +16,9 @@ It is not about how to build them. It is about how to protect their value over t
 
 ## Read
 
-- **[vcdesign.org/en/](https://vcdesign.org/en/)** — the full text: what the words mean, why it is needed, where to use it ([Japanese original](https://vcdesign.org/))
+- **[vcdesign.org/en/](https://vcdesign.org/en/)** — the full text: what it is, why it is needed, how to use it, and the five principles with what the words mean ([Japanese original](https://vcdesign.org/))
+- **[How to use it](https://vcdesign.org/en/use/)** — why it works, and a request you can paste to AI together with a design or a few lines describing it
+- **[Examples](https://vcdesign.org/en/examples/)** — five flows it was applied to (an online store, equipment maintenance, an AI agent, expense claims, incident response) and what they showed
 - **[Lineage](https://vcdesign.org/en/lineage/)** — how twenty years of work in places that cannot stop became a specification, and then these five principles
 - **[Value Continuity](https://vcdesign.org/en/value-continuity/)** — the thinking behind VCDesign ([canonical repository](https://github.com/value-continuity/value-continuity))
 - **[Related projects](https://vcdesign.org/en/projects/)** — VC-AD, TDDD and other practices around VCDesign
