@@ -17,7 +17,8 @@ VCDesign（Value Continuity Design）は、設計を受け入れる前に、そ�
 ## 読む
 
 - **[vcdesign.org](https://vcdesign.org/)** — 本文。何か、なぜ必要か、どう使うか、5つの設計原則と言葉の意味（[英語版](https://vcdesign.org/en/)）
-- **[使い方](https://vcdesign.org/use/)** — なぜ効くのか。設計書や数行の説明と一緒にAIに貼るだけで始められる依頼文
+- **[設計レビューの観点](https://vcdesign.org/use/)** — なぜ効くのか。設計書や数行の説明と一緒にAIに貼るだけで始められる依頼文
+- **[AIエージェントにどこまで任せるか](https://vcdesign.org/ai-agents/)** — 任せる前に決める5つのこと。権限、引き継ぎ、残る責任
 - **[事例](https://vcdesign.org/examples/)** — ECサイト、設備保全、AIエージェント、経費、障害対応の5つの流れに当てはめた例と、そこから見えたこと
 - **[系譜](https://vcdesign.org/lineage/)** — 止められない現場での約20年が、仕様を経て、この5つの原則になるまで
 - **[Value Continuity](https://vcdesign.org/value-continuity/)** — VCDesign のもとになる思想（[正本](https://github.com/value-continuity/value-continuity)）
