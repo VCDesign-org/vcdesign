@@ -48,7 +48,7 @@
     </li>
     <li class="card">
       <p class="card-title"><a href="./examples/">Examples</a></p>
-      <p>Five flows it was applied to, and what they showed.</p>
+      <p>The five questions applied to five kinds of work, and what they showed.</p>
     </li>
   </ul>
 </section>
@@ -92,21 +92,7 @@ Whether a person wrote it or AI produced it, a design is still a proposal. It be
   <li>Whom was it entrusted to, and have they agreed?</li>
   <li>In the end, what is left with us?</li>
 </ul>
-<p>Not every time. Decide in advance when to look at designs from this viewpoint.</p>
-<ul class="cards">
-  <li class="card">
-    <h4><a href="./use/">How to use it</a></h4>
-    <p>Design review questions: why they work, and a prompt you can simply paste to AI to start.</p>
-  </li>
-  <li class="card">
-    <h4><a href="./examples/">Examples</a></h4>
-    <p>An online store, equipment maintenance, an AI agent, expense claims and incident response: five flows it was applied to, and what they showed.</p>
-  </li>
-  <li class="card">
-    <h4><a href="./ai-agents/">How far to trust an AI agent</a></h4>
-    <p>Stop irreversible operations with permissions, define what shows a handover was accepted, and keep in mind that responsibility stays with you. Five things to decide first.</p>
-  </li>
-</ul>
+<p>Not every time. Decide in advance in which situations to look at designs from this viewpoint.</p>
 <p>Building can be delegated. Accepting cannot.</p>
 
 <h3>Above all, where speed cannot get you through.</h3>
@@ -117,28 +103,47 @@ Here, unless you look before accepting, it is too late.</p>
 <p>What can be undone and noticed quickly can be fixed on the run. In the age of AI, that is faster. How to run that loop is set out in <a href="./tddd/">TDDD</a>.<br>
 But if you keep fixing the same place, what needs fixing is not that place but the purpose.</p>
 
+<h3>Read more</h3>
+<ul class="cards">
+  <li class="card">
+    <h4><a href="./use/">How to use it</a></h4>
+    <p>Design review questions: why they work, and a prompt you can simply paste to AI to start.</p>
+  </li>
+  <li class="card">
+    <h4><a href="./examples/">Examples</a></h4>
+    <p>An online store, equipment maintenance, an AI agent, expense claims and incident response: the five questions applied to five kinds of work, and what they showed.</p>
+  </li>
+  <li class="card">
+    <h4><a href="./ai-agents/">How far to trust an AI agent</a></h4>
+    <p>Stop irreversible operations with permissions, define what shows a handover was accepted, and keep in mind that responsibility stays with you. Five things to decide first.</p>
+  </li>
+</ul>
+
 <h2 id="principles">Five design principles</h2>
 <p>The five questions above come from these principles.</p>
 <p>VCDesign (Value Continuity Design) is not about how to build things. It is about how to protect their value over time, once they are built. What to stop, what to let proceed, and where to place the responsibility. It exists so that the judgments that stay with people, even when design is left to AI, are made before anything runs.</p>
 <ol>
-  <li>As a rule, stop.</li>
-  <li>Once it is in a disclosed responsibility pool, you may proceed.</li>
-  <li>Feed the pool back into the purpose, on a cycle you set.</li>
-  <li>A purpose your own loop cannot close goes to another loop, once that loop accepts it.</li>
-  <li>What cannot be handed over stays in your own pool.</li>
+  <li>As a rule, stop.<span class="q">→ Until what is confirmed, does it stay stopped?</span></li>
+  <li>Once it is in a disclosed responsibility pool, you may proceed.<span class="q">→ What did it go ahead with, without being sure?</span></li>
+  <li>Feed the pool back into the purpose, on a cycle you set.<span class="q">→ When will that be reviewed?</span></li>
+  <li>A purpose your own loop cannot close goes to another loop, once that loop accepts it.<span class="q">→ Whom was it entrusted to, and have they agreed?</span></li>
+  <li>What cannot be handed over stays in your own pool.<span class="q">→ In the end, what is left with us?</span></li>
 </ol>
+<h3>Loops and purposes</h3>
 <p>A <strong>loop</strong> is a mechanism that sets a purpose, acts, sees the gap, and corrects itself. Work, systems and AI agents are each loops.</p>
 <p>A <strong>purpose</strong> is what you have decided, for now, in order to protect value. What is protected is not the purpose itself but the ability to create the next value, even through change and failure. To keep that ability, the purpose may change.</p>
+<h3>Handling the responsibility pool</h3>
 <p>A <strong>responsibility pool</strong> is where you put what you have decided to take on: “There may still be gaps. We take it on anyway.”</p>
-<p>Disclosed does not mean shown to everyone. It means not hiding its existence from those it affects. Hiding it is no different from looking the other way. And do not blame those who put things in. Blame them, and everyone will start hiding.</p>
-<p>Set the cycle shorter than the time it takes for things to become irreversible. Decide at the same time what calls for a review before the cycle comes round.</p>
-<p>Approval is a point; holding is a line. When the one who took it on leaves, the whole pool passes to the next person.</p>
+<p><strong>Disclosed</strong> does not mean shown to everyone. It means not hiding its existence from those it affects. Hiding it is no different from looking the other way. And do not blame those who put things in. Blame them, and everyone will start hiding.</p>
+<p>Set the <strong>cycle</strong> shorter than the time it takes for things to become irreversible. Decide at the same time what calls for a review before the cycle comes round.</p>
+<p><strong>Approval is a point; holding is a line.</strong> When the one who took it on leaves, the whole pool passes to the next person.</p>
+<h3>What comes before these principles</h3>
 <p>Finding what the value is comes before these principles. You go deep into the work, then come back to the whole, and find it in going back and forth. The thinking behind this is set out in <a href="./value-continuity/">Value Continuity</a>. VCDesign exists so that the value you have found is not lost.</p>
 
 <h2 id="history">Origins</h2>
 <p>When the first response to a major accident came too late, were the people at fault? Or was it a design that allowed only that first response?</p>
 <p>This question is at the root of VCDesign.</p>
-<p>For about twenty years I mapped the flow of work through the 4Ms (man, machine, material, method), built systems and connected them. In December 2025, on the premise that everything is always being optimized, I began to set that way of thinking down, and in January 2026 I published it as a specification. A year later, the premise began to become reality. So I let the specification go and returned to these five.</p>
+<p>For about twenty years I mapped the flow of work through the 4Ms (man, machine, material, method), built systems and connected them. In December 2025, on the premise that everything is always being optimized, I began to set that way of thinking down, and in January 2026 I published it as a specification. A year later, the premise began to become reality. AI could now do the design itself, and what was left to people was taking that design on. So I let the specification go and returned to these five.</p>
 <p>Which parts of those twenty years survive where in VCDesign is traced in the <a href="./lineage/">lineage</a>.</p>
 <p>The power to push forward will keep growing.<br>
 The side that takes responsibility will not grow unless it is designed.</p>
