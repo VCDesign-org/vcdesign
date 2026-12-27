@@ -664,3 +664,10 @@ p.ask {
   color: var(--muted);
   font-size: 0.95rem;
 }
+
+/* where an example's finding came from, and notes under a heading */
+.from {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
