@@ -650,3 +650,10 @@ ul.tags li {
 .card p.card-title {
   font-weight: 700;
 }
+
+/* "So ask" line under each item of "why it is needed" */
+p.ask {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: -0.3rem;
+}
