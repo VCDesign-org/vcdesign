@@ -657,3 +657,10 @@ p.ask {
   font-size: 0.95rem;
   margin-top: -0.3rem;
 }
+
+/* the question each principle answers, under the principle */
+#principles ~ ol li .q {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
